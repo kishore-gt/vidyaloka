@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Institutions - Admin Dashboard - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f8f9fa;
+        }
+
+        .admin-sidebar {
+            min-height: calc(100vh - 80px);
+            background: white;
+            border-right: 1px solid var(--shiksha-border);
+            padding: 20px 0;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .admin-sidebar .nav-item {
+            padding: 12px 20px;
+            margin: 5px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .admin-sidebar .nav-link {
+            color: var(--shiksha-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-sidebar .nav-item:hover {
+            background: #f0f0f0;
+        }
+
+        .admin-sidebar .nav-item.active {
+            background: var(--shiksha-navbar);
+        }
+
+        .admin-sidebar .nav-item.active .nav-link {
+            color: white;
+        }
+
+        .admin-content {
+            padding: 30px;
+            background: #f8f9fa;
+            min-height: calc(100vh - 80px);
+        }
+
+        .table {
+            font-size: 14px;
+        }
+
+        .table thead th {
+            background: #f8f9fa;
+            color: var(--shiksha-dark);
+            font-weight: 700;
+            border-bottom: 2px solid var(--shiksha-border);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header (Matching Shiksha.com) -->
+    <header class="shiksha-header">
+        <div class="header-top-section">
+            <div class="container">
+                <div class="top-bar d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center flex-grow-1">
+                        <a href="/" class="logo text-decoration-none me-4">
+                            <h2 class="m-0 d-flex align-items-center">
+                                <i class="bi bi-mortarboard-fill me-2" style="color: white; font-size: 24px;"></i>
+                                <span style="color: white;">Vidyaloka</span>
+                            </h2>
+                        </a>
+                        <div class="main-search-bar d-none d-md-flex flex-grow-1">
+                            <input type="text" placeholder="Search Colleges, Courses, Exams, QnA, & Articles">
+                            <button>Search</button>
+                        </div>
+                    </div>
+                    <div class="auth-links">
+                        <span class="text-white me-3">Welcome, <span sec:authentication="name"
+                                class="fw-bold">Admin</span></span>
+                        <a href="/admin/dashboard" class="btn-login">Dashboard</a>
+                        <a href="/" class="btn-login">Home</a>
+                        <form th:action="@{/logout}" method="post" style="display: inline;">
+                            <button type="submit" class="btn-signup"
+                                style="background: none; border: none; color: white; padding: 5px 10px;">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-links d-none d-md-block">
+            <div class="container">
+                <span class="nav-item" style="background: rgba(255,255,255,0.2); color: white; font-weight: 700;">
+                    <i class="bi bi-shield-check me-1"></i>Admin Dashboard - Manage Institutions
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <!-- Admin Sidebar -->
+            <div class="col-md-2 admin-sidebar">
+                <div class="px-3 mb-4">
+                    <h5 class="fw-bold" style="color: var(--shiksha-navbar);">Admin Panel</h5>
+                </div>
+                <nav class="nav flex-column">
+                    <div class="nav-item">
+                        <a class="nav-link" href="/admin/dashboard">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="/admin/users">
+                            <i class="bi bi-people"></i> Users
+                        </a>
+                    </div>
+                    <div class="nav-item active">
+                        <a class="nav-link" href="/admin/institutions">
+                            <i class="bi bi-building"></i> Institutions
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="/admin/courses">
+                            <i class="bi bi-book"></i> Courses
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="/admin/exams">
+                            <i class="bi bi-clipboard-check"></i> Exams
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="/admin/articles">
+                            <i class="bi bi-newspaper"></i> Articles
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" href="/qa-forum">
+                            <i class="bi bi-question-circle"></i> Q&A Forum
+                        </a>
+                    </div>
+                    <div class="nav-item"
+                        style="margin-top: 20px; border-top: 1px solid var(--shiksha-border); padding-top: 15px;">
+                        <a class="nav-link" href="/">
+                            <i class="bi bi-house"></i> Back to Home
+                        </a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 admin-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="fw-bold mb-1" style="color: var(--shiksha-dark);">Manage Institutions</h2>
+                        <p class="text-muted mb-0 small">View and manage all registered institutions
+                            <span class="badge bg-primary ms-2" th:text="'Total: ' + ${institutions.size()}">Total:
+                                0</span>
+                        </p>
+                    </div>
+                    <div>
+                        <a href="/admin/institutions/upload" class="btn btn-primary"
+                            style="background-color: var(--shiksha-accent); border: none;">
+                            <i class="bi bi-cloud-upload me-2"></i>Bulk Upload
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Success/Error Messages -->
+                <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i><span th:text="${success}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-circle me-2"></i><span th:text="${error}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <!-- Institutions Table -->
+                <div class="card"
+                    style="border: 1px solid var(--shiksha-border); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                    <div class="card-header" style="background: var(--shiksha-navbar); color: white; font-weight: 700;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-building me-2"></i>Institutions</h5>
+                            <span class="badge bg-light text-dark" th:text="${institutions.size()} + ' Total'">0
+                                Total</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs mb-4" id="institutionTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all"
+                                    type="button" role="tab" aria-controls="all" aria-selected="true">All</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="nursery-tab" data-bs-toggle="tab" data-bs-target="#nursery"
+                                    type="button" role="tab" aria-controls="nursery"
+                                    aria-selected="false">Nursery</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="engineering-tab" data-bs-toggle="tab"
+                                    data-bs-target="#engineering" type="button" role="tab" aria-controls="engineering"
+                                    aria-selected="false">Engineering</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="schools-tab" data-bs-toggle="tab" data-bs-target="#schools"
+                                    type="button" role="tab" aria-controls="schools" aria-selected="false">Schools
+                                    (1-12)</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="mba-tab" data-bs-toggle="tab" data-bs-target="#mba"
+                                    type="button" role="tab" aria-controls="mba" aria-selected="false">MBA</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="design-tab" data-bs-toggle="tab" data-bs-target="#design"
+                                    type="button" role="tab" aria-controls="design"
+                                    aria-selected="false">Design</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="others-tab" data-bs-toggle="tab" data-bs-target="#others"
+                                    type="button" role="tab" aria-controls="others"
+                                    aria-selected="false">Others</button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="institutionTabsContent">
+                            <div class="tab-pane fade show active" id="all" role="tabpanel" aria-labelledby="all-tab">
+                                <div th:replace="~{:: instTable(${institutions})}"></div>
+                            </div>
+                            <div class="tab-pane fade" id="nursery" role="tabpanel" aria-labelledby="nursery-tab">
+                                <div th:replace="~{:: instTable(${nurserySchools})}"></div>
+                            </div>
+                            <div class="tab-pane fade" id="engineering" role="tabpanel"
+                                aria-labelledby="engineering-tab">
+                                <div th:replace="~{:: instTable(${engineeringColleges})}"></div>
+                            </div>
+                            <div class="tab-pane fade" id="schools" role="tabpanel" aria-labelledby="schools-tab">
+                                <div th:replace="~{:: instTable(${schools})}"></div>
+                            </div>
+                            <div class="tab-pane fade" id="mba" role="tabpanel" aria-labelledby="mba-tab">
+                                <div th:replace="~{:: instTable(${mbaColleges})}"></div>
+                            </div>
+                            <div class="tab-pane fade" id="design" role="tabpanel" aria-labelledby="design-tab">
+                                <div th:replace="~{:: instTable(${designColleges})}"></div>
+                            </div>
+                            <div class="tab-pane fade" id="others" role="tabpanel" aria-labelledby="others-tab">
+                                <div th:replace="~{:: instTable(${others})}"></div>
+                            </div>
+                        </div>
+
+                        <!-- Reusable Table Fragment -->
+                        <div th:fragment="instTable(dataList)" th:remove="tag">
+                            <div th:if="${#lists.isEmpty(dataList)}" class="alert alert-info mt-3">
+                                <i class="bi bi-info-circle me-2"></i>No institutions found in this category.
+                            </div>
+                            <div th:if="${!#lists.isEmpty(dataList)}" class="table-responsive mt-3">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Location</th>
+                                            <th>Type</th>
+                                            <th>Payment Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="inst : ${dataList}">
+                                            <td th:text="${inst.id}">1</td>
+                                            <td>
+                                                <strong th:text="${inst.name}">Name</strong>
+                                            </td>
+                                            <td th:text="${inst.location}">Location</td>
+                                            <td>
+                                                <span class="badge bg-info" th:text="${inst.type}">Type</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    th:if="${inst.paymentStatus != null and inst.paymentStatus.name() == 'COMPLETED'}"
+                                                    class="badge bg-success">
+                                                    <i class="bi bi-check-circle me-1"></i>PAID
+                                                </span>
+                                                <span
+                                                    th:unless="${inst.paymentStatus != null and inst.paymentStatus.name() == 'COMPLETED'}"
+                                                    class="badge bg-warning text-dark">
+                                                    <i class="bi bi-clock me-1"></i>UNPAID
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a th:href="@{/admin/institutions/{id}/edit(id=${inst.id})}"
+                                                    class="btn btn-sm btn-outline-primary me-2" title="Edit Details">
+                                                    <i class="bi bi-pencil"></i> Edit
+                                                </a>
+                                                <form th:action="@{/admin/institutions/{id}/delete(id=${inst.id})}"
+                                                    method="post" style="display: inline;">
+                                                    <input type="hidden" th:name="${_csrf.parameterName}"
+                                                        th:value="${_csrf.token}" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                        onclick="return confirm('Are you sure you want to delete this institution? This action cannot be undone.');"
+                                                        title="Delete">
+                                                        <i class="bi bi-trash"></i> Delete
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 40px;">
+        <div class="container">
+            <div class="text-center mt-4 pt-3 border-top">
+                <p class="small mb-0">&copy; 2024 Vidyaloka. All rights reserved. | Trade Marks belong to the respective
+                    owners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Study Abroad - Vidyaloka</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        .abroad-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&h=400&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .country-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+            display: block;
+            border: 1px solid var(--shiksha-border);
+        }
+
+        .country-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--shiksha-orange);
+            color: inherit;
+        }
+
+        .country-flag {
+            height: 140px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .country-name {
+            padding: 15px;
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            color: var(--shiksha-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="shiksha-header">
+        <div class="header-top-section">
+            <div class="container">
+                <div class="top-bar d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center flex-grow-1">
+                        <a href="/" class="logo text-decoration-none me-4">
+                            <h2 class="m-0 d-flex align-items-center">
+                                <i class="bi bi-mortarboard-fill me-2" style="color: white; font-size: 24px;"></i>
+                                <span style="color: white;">Vidyaloka</span>
+                            </h2>
+                        </a>
+                        <div class="main-search-bar d-none d-md-flex flex-grow-1">
+                            <input type="text" placeholder="Search Colleges, Courses, Exams, QnA, & Articles">
+                            <button>Search</button>
+                        </div>
+                    </div>
+                    <div class="auth-links">
+                        <span sec:authorize="!isAuthenticated()">
+                            <a href="/login" class="btn-login">Login</a>
+                            <a href="/register" class="btn-signup">Sign Up</a>
+                        </span>
+                        <span sec:authorize="isAuthenticated()">
+                            <a href="/student/dashboard" class="btn-login">Dashboard</a>
+                            <form th:action="@{/logout}" method="post" style="display: inline;">
+                                <button type="submit" class="btn-signup"
+                                    style="background: none; border: none; color: white; padding: 5px 10px;">Logout</button>
+                            </form>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-links d-none d-md-block">
+            <div class="container">
+                <a href="/institutions?type=NURSERY_SCHOOL" class="nav-item">Nursery</a>
+                <a href="/institutions?category=MBA" class="nav-item">MBA</a>
+                <a href="/institutions?category=Engineering" class="nav-item">Engineering</a>
+                <a href="/institutions?category=Medical" class="nav-item">Medical</a>
+                <a href="/institutions?category=Design" class="nav-item">Design</a>
+                <a href="/courses" class="nav-item">More</a>
+                <a href="/study-abroad" class="nav-item"
+                    style="border-bottom-color: var(--shiksha-orange); color: white;">Study Abroad</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="abroad-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Your Global Education Journey Starts Here</h1>
+            <p class="lead mb-4">Explore top universities, exams, and countries for your higher studies.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="/study-abroad/universities" class="btn btn-warning px-4 fw-bold">Find Universities</a>
+                <a href="/study-abroad/exams" class="btn btn-outline-light px-4 fw-bold">Check Exams</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <h3 class="section-title mb-4">Popular Destinations</h3>
+        <div class="row g-4 mb-5">
+            <div class="col-md-3 col-sm-6" th:each="country : ${countries}">
+                <a th:href="@{/study-abroad/{country}(country=${country})}" class="country-card">
+                    <div class="country-flag" th:switch="${country}">
+                        <div th:case="'USA'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'UK'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'Canada'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'Australia'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'Germany'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'France'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'Singapore'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1565967511849-76a60a516170?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'New Zealand'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1589330273594-fade1ee91647?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'Ireland'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?w=500&h=300&fit=crop');">
+                        </div>
+                        <div th:case="'Netherlands'"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1490219808399-566ca1639d63?w=500&h=300&fit=crop');">
+                        </div>
+
+                        <!-- Fallback -->
+                        <div th:case="*"
+                            style="height: 140px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&h=300&fit=crop');">
+                        </div>
+                    </div>
+                    <div class="country-name" th:text="${country}">Country Name</div>
+                </a>
+            </div>
+        </div>
+
+        <h3 class="section-title mb-4">Entrance Exams for Study Abroad</h3>
+        <div class="row mb-5">
+            <div class="col-12">
+                <!-- GRE -->
+                <div class="card mb-3 border hover-shadow">
+                    <div class="card-body d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">GRE</h4>
+                            <p class="text-muted mb-0">Comprehensive guide, syllabus, and dates.</p>
+                        </div>
+                        <a href="/study-abroad/exams/GRE" class="btn btn-primary rounded-pill px-4">Info</a>
+                    </div>
+                </div>
+
+                <!-- GMAT -->
+                <div class="card mb-3 border hover-shadow">
+                    <div class="card-body d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">GMAT</h4>
+                            <p class="text-muted mb-0">Comprehensive guide, syllabus, and dates.</p>
+                        </div>
+                        <a href="/study-abroad/exams/GMAT" class="btn btn-primary rounded-pill px-4">Info</a>
+                    </div>
+                </div>
+
+                <!-- SAT -->
+                <div class="card mb-3 border hover-shadow">
+                    <div class="card-body d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">SAT</h4>
+                            <p class="text-muted mb-0">Comprehensive guide, syllabus, and dates.</p>
+                        </div>
+                        <a href="/study-abroad/exams/SAT" class="btn btn-primary rounded-pill px-4">Info</a>
+                    </div>
+                </div>
+
+                <!-- IELTS -->
+                <div class="card mb-3 border hover-shadow">
+                    <div class="card-body d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">IELTS</h4>
+                            <p class="text-muted mb-0">Comprehensive guide, syllabus, and dates.</p>
+                        </div>
+                        <a href="/study-abroad/exams/IELTS" class="btn btn-primary rounded-pill px-4">Info</a>
+                    </div>
+                </div>
+
+                <!-- TOEFL -->
+                <div class="card mb-3 border hover-shadow">
+                    <div class="card-body d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">TOEFL</h4>
+                            <p class="text-muted mb-0">Comprehensive guide, syllabus, and dates.</p>
+                        </div>
+                        <a href="/study-abroad/exams/TOEFL" class="btn btn-primary rounded-pill px-4">Info</a>
+                    </div>
+                </div>
+
+                <!-- PTE -->
+                <div class="card mb-3 border hover-shadow">
+                    <div class="card-body d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">PTE</h4>
+                            <p class="text-muted mb-0">Comprehensive guide, syllabus, and dates.</p>
+                        </div>
+                        <a href="/study-abroad/exams/PTE" class="btn btn-primary rounded-pill px-4">Info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-5 bg-light rounded text-center border">
+                    <i class="bi bi-mortarboard display-1 text-primary mb-3"></i>
+                    <h3 class="fw-bold">Top Universities</h3>
+                    <p class="text-muted">Browse rankings, fees, and admission details for universities worldwide.</p>
+                    <a href="/study-abroad/universities" class="btn btn-primary mt-2">Browse Universities</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-5 bg-light rounded text-center border">
+                    <i class="bi bi-file-text display-1 text-success mb-3"></i>
+                    <h3 class="fw-bold">Entrance Exams</h3>
+                    <p class="text-muted">Get details on GRE, GMAT, TOEFL, IELTS and more.</p>
+                    <a href="/study-abroad/exams" class="btn btn-success mt-2">View Exams</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="text-center py-4 border-top">
+                <p class="small mb-0 text-muted">&copy; 2024 Vidyaloka. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

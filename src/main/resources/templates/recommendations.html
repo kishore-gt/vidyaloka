@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI College Recommendations - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f8f9fa;
+        }
+
+        .recommendations-header {
+            background: linear-gradient(135deg, var(--shiksha-navbar) 0%, #005a5f 100%);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .recommendation-card {
+            border: 1px solid var(--shiksha-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .recommendation-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .institution-rating {
+            color: #ff9800;
+            font-weight: 700;
+        }
+
+        .education-path-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .education-step {
+            border-left: 3px solid #e0e0e0;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .education-step.completed {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+
+        .education-step.recommended {
+            border-left-color: #ff9800;
+            background: #fff3e0;
+        }
+
+        .education-step.next {
+            border-left-color: #2196f3;
+            background: #e3f2fd;
+        }
+
+        .step-badge {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+        }
+
+        .path-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .path-timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e0e0e0;
+        }
+
+        .select-step-btn {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <!-- Header (Matching Shiksha.com) -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <!-- Recommendations Header -->
+    <div class="recommendations-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="fw-bold mb-2">
+                        <i class="bi bi-robot me-2"></i>AI-Powered College Recommendations
+                    </h1>
+                    <p class="mb-0" th:if="${hasProfile}">
+                        Based on your education and preferences, here are the best colleges for you!
+                    </p>
+                    <p class="mb-0" th:if="${!hasProfile}">
+                        Here are some top-rated colleges that might interest you!
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="badge bg-light text-dark p-3">
+                        <i class="bi bi-graph-up-arrow me-2"></i>
+                        <span th:text="${recommendations.size()} + ' Colleges Recommended'">0 Colleges</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations Content -->
+    <div class="container">
+        <!-- Education Progression Path Section -->
+        <div th:if="${educationPath != null and hasProfile}" class="education-path-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0" style="color: var(--shiksha-dark);">
+                    <i class="bi bi-diagram-3 me-2"></i>Your Education Journey
+                </h2>
+                <span class="badge bg-primary" th:if="${profile.currentEducationLevel != null}">
+                    Current: <span th:text="${profile.currentEducationLevel}">Level</span>
+                </span>
+            </div>
+
+            <!-- Preceding Education Steps (Completed) -->
+            <div th:if="${educationPath.precedingSteps != null and !educationPath.precedingSteps.isEmpty()}">
+                <h4 class="fw-bold mb-3" style="color: #28a745;">
+                    <i class="bi bi-check-circle me-2"></i>Completed Education
+                </h4>
+                <div class="path-timeline">
+                    <div th:each="step : ${educationPath.precedingSteps}" 
+                         class="education-step completed">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-1" th:text="${step.qualification}">Qualification</h5>
+                                <p class="text-muted mb-2" th:text="${step.description}">Description</p>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <small class="text-muted">Duration</small>
+                                        <div class="fw-bold" th:text="${step.duration}">Duration</div>
+                                    </div>
+                                    <div class="col-md-3" th:if="${step.exams != null}">
+                                        <small class="text-muted">Exams</small>
+                                        <div class="fw-bold small" th:text="${step.exams}">Exams</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="step-badge badge bg-success">
+                                <i class="bi bi-check-circle me-1"></i>Completed
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Qualification -->
+            <div th:if="${educationPath.currentQualification != null}" class="mt-4 mb-4">
+                <div class="education-step" style="border-left-color: #ff9800; background: #fff3e0;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h5 class="fw-bold mb-1">
+                                <i class="bi bi-person-check me-2"></i>Current Qualification
+                            </h5>
+                            <p class="mb-0 fw-bold" style="color: var(--shiksha-dark);" 
+                               th:text="${educationPath.currentQualification}">Current Qualification</p>
+                            <p class="text-muted small mt-1" th:if="${profile.qualificationPercentage != null}">
+                                Percentage: <span th:text="${profile.qualificationPercentage}">85.5</span>%
+                            </p>
+                        </div>
+                        <span class="step-badge badge bg-warning text-dark">
+                            <i class="bi bi-star-fill me-1"></i>Current
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Education Steps (Options) -->
+            <div th:if="${educationPath.nextSteps != null and !educationPath.nextSteps.isEmpty()}">
+                <h4 class="fw-bold mb-3 mt-4" style="color: #2196f3;">
+                    <i class="bi bi-arrow-right-circle me-2"></i>Next Steps - Plan Your Education
+                </h4>
+                <p class="text-muted mb-3">Based on your current qualification, here are your options:</p>
+                <div class="path-timeline">
+                    <div th:each="step : ${educationPath.nextSteps}" 
+                         th:classappend="${step.recommended} ? 'recommended' : 'next'"
+                         class="education-step">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-1" th:text="${step.qualification}">Qualification</h5>
+                                <p class="text-muted mb-2" th:text="${step.description}">Description</p>
+                                <div class="row mb-2">
+                                    <div class="col-md-3">
+                                        <small class="text-muted">Duration</small>
+                                        <div class="fw-bold" th:text="${step.duration}">Duration</div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <small class="text-muted">Eligibility</small>
+                                        <div class="fw-bold small" th:text="${step.eligibility}">Eligibility</div>
+                                    </div>
+                                    <div class="col-md-3" th:if="${step.exams != null}">
+                                        <small class="text-muted">Exams</small>
+                                        <div class="fw-bold small" th:text="${step.exams}">Exams</div>
+                                    </div>
+                                </div>
+                                <p class="text-success small mb-2" th:if="${step.reason != null}">
+                                    <i class="bi bi-lightbulb me-1"></i><span th:text="${step.reason}">Reason</span>
+                                </p>
+                            </div>
+                            <div class="text-end">
+                                <span class="step-badge badge" 
+                                      th:classappend="${step.recommended} ? 'bg-warning text-dark' : 'bg-info'">
+                                    <i class="bi" th:classappend="${step.recommended} ? 'bi-star-fill' : 'bi-arrow-right'"></i>
+                                    <span th:text="${step.recommended} ? 'Recommended' : 'Option'">Option</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary select-step-btn" 
+                                th:attr="data-qualification=${step.qualification}, data-level=${step.level}"
+                                onclick="selectEducationStep(this.dataset.qualification, this.dataset.level)">
+                            <i class="bi bi-check-circle me-1"></i>Select This Path
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Path -->
+            <div th:if="${educationPath.recommendedPath != null and !educationPath.recommendedPath.isEmpty()}" class="mt-4">
+                <h4 class="fw-bold mb-3" style="color: #ff9800;">
+                    <i class="bi bi-star-fill me-2"></i>Recommended Education Path
+                </h4>
+                <p class="text-muted mb-3">Based on your interests and qualifications, we recommend this path:</p>
+                <div class="path-timeline">
+                    <div th:each="step, iterStat : ${educationPath.recommendedPath}" 
+                         class="education-step recommended">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-warning text-dark me-2" style="font-size: 14px;">
+                                Step <span th:text="${iterStat.index + 1}">1</span>
+                            </span>
+                            <h5 class="fw-bold mb-0" th:text="${step.qualification}">Qualification</h5>
+                        </div>
+                        <p class="text-muted mb-2" th:text="${step.description}">Description</p>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <small class="text-muted">Duration</small>
+                                <div class="fw-bold" th:text="${step.duration}">Duration</div>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Eligibility</small>
+                                <div class="fw-bold small" th:text="${step.eligibility}">Eligibility</div>
+                            </div>
+                            <div class="col-md-3" th:if="${step.exams != null}">
+                                <small class="text-muted">Exams</small>
+                                <div class="fw-bold small" th:text="${step.exams}">Exams</div>
+                            </div>
+                        </div>
+                        <p class="text-success small mt-2" th:if="${step.reason != null}">
+                            <i class="bi bi-lightbulb me-1"></i><span th:text="${step.reason}">Reason</span>
+                        </p>
+                        <button class="btn btn-sm btn-warning mt-2" 
+                                th:onclick="'selectEducationStep(\'' + ${step.qualification} + '\', \'' + ${step.level} + '\')'">
+                            <i class="bi bi-check-circle me-1"></i>Plan This Step
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Update Prompt -->
+        <div th:if="${!hasProfile}" class="alert alert-info mb-4">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Complete your profile</strong> to get personalized education path recommendations based on your qualifications!
+            <a href="/student/dashboard" class="btn btn-sm btn-primary ms-2">Update Profile</a>
+        </div>
+
+        <div th:if="${recommendations.empty}" class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            No recommendations available at the moment. Please try updating your profile or check back later.
+        </div>
+
+        <div class="row" th:if="${!recommendations.empty}">
+            <div class="col-md-12">
+                <div th:each="rec, iterStat : ${recommendations}" class="recommendation-card"
+                    th:classappend="${iterStat.index lt 3} ? 'border-warning border-2' : ''">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="flex-grow-1">
+                            <span class="ai-badge" th:if="${iterStat.index < 3}">
+                                <i class="bi bi-star-fill me-1"></i>TOP RECOMMENDATION
+                            </span>
+                            <!-- AI Reasoning Badge -->
+                            <span class="badge bg-success ms-2 mb-2" th:if="${rec.reasoning != null}"
+                                th:text="${rec.reasoning}">
+                                Matches Profile
+                            </span>
+
+                            <h3 class="fw-bold mb-2" style="color: var(--shiksha-dark);"
+                                th:text="${rec.institution.name}">
+                                Institution Name</h3>
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-geo-alt me-1"></i><span
+                                    th:text="${rec.institution.location}">Location</span>
+                            </p>
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <span class="institution-rating" th:if="${rec.institution.rating != null}">
+                                    <i class="bi bi-star-fill"></i> <span
+                                        th:text="${#numbers.formatDecimal(rec.institution.rating, 1, 1)}">4.5</span>/5.0
+                                </span>
+                                <span class="badge bg-primary" th:if="${rec.institution.isVerified}">
+                                    <i class="bi bi-check-circle me-1"></i>Verified
+                                </span>
+                            </div>
+                        </div>
+                        <div class="ms-3">
+                            <img th:src="${rec.institution.logoUrl != null and !rec.institution.logoUrl.isEmpty() ? rec.institution.logoUrl : 'https://picsum.photos/seed/default-logo/100/100'}"
+                                alt="Logo" class="img-fluid"
+                                style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <p class="text-muted mb-3" th:if="${rec.institution.description != null}"
+                        th:text="${rec.institution.description.length() > 200 ? rec.institution.description.substring(0, 200) + '...' : rec.institution.description}">
+                        Description</p>
+
+                    <div class="row mb-3">
+                        <div class="col-md-3" th:if="${rec.institution.establishedYear != null}">
+                            <small class="text-muted">Established</small>
+                            <div class="fw-bold" th:text="${rec.institution.establishedYear}">1961</div>
+                        </div>
+                        <div class="col-md-3"
+                            th:if="${rec.institution.placementRate != null and rec.institution.type.name() != 'NURSERY_SCHOOL'}">
+                            <small class="text-muted">Placement Rate</small>
+                            <div class="fw-bold" th:text="${rec.institution.placementRate} + '%'">95%</div>
+                        </div>
+                        <div class="col-md-3"
+                            th:if="${rec.institution.averagePackage != null and rec.institution.type.name() != 'NURSERY_SCHOOL'}">
+                            <small class="text-muted">Avg. Package</small>
+                            <div class="fw-bold" th:text="'₹' + ${rec.institution.averagePackage} + ' LPA'">₹18.5 LPA
+                            </div>
+                        </div>
+                        <div class="col-md-3"
+                            th:if="${rec.institution.courses != null and !rec.institution.courses.isEmpty()}">
+                            <small class="text-muted">Courses</small>
+                            <div class="fw-bold" th:text="${rec.institution.courses.size()} + ' Courses'">10 Courses
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a th:href="@{/institutions/{id}(id=${rec.institution.id})}" class="btn btn-primary">
+                            <i class="bi bi-eye me-1"></i>View Details
+                        </a>
+                        <a th:href="${rec.institution.website}" target="_blank" class="btn btn-outline-primary"
+                            th:if="${rec.institution.website != null}">
+                            <i class="bi bi-globe me-1"></i>Visit Website
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5 mb-4">
+            <a href="/institutions" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-search me-2"></i>Browse All Colleges
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 40px;">
+        <div class="container">
+            <div class="text-center mt-4 pt-3 border-top">
+                <p class="small mb-0">&copy; 2024 Vidyaloka. All rights reserved. | Trade Marks belong to the respective
+                    owners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to handle education step selection
+        function selectEducationStep(qualification, level) {
+            if (confirm('Do you want to plan your education for: ' + qualification + '?')) {
+                // Store selected step in localStorage
+                localStorage.setItem('selectedEducationStep', JSON.stringify({
+                    qualification: qualification,
+                    level: level,
+                    timestamp: new Date().toISOString()
+                }));
+                
+                // Show success message
+                alert('Education step selected! You can now explore colleges and courses for ' + qualification);
+                
+                // Optionally redirect to courses or institutions page
+                // window.location.href = '/courses?search=' + encodeURIComponent(qualification);
+            }
+        }
+
+        // Load saved education plan on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedStep = localStorage.getItem('selectedEducationStep');
+            if (savedStep) {
+                try {
+                    const step = JSON.parse(savedStep);
+                    console.log('Saved education plan:', step);
+                    // You can display this in the UI if needed
+                } catch (e) {
+                    console.error('Error parsing saved step:', e);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

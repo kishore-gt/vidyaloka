@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .success-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            color: #198754;
+            margin-bottom: 20px;
+        }
+
+        .btn-login {
+            background-color: var(--bs-primary);
+            border: none;
+            padding: 10px 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-card">
+        <i class="bi bi-check-circle-fill success-icon"></i>
+        <h2 class="mb-3">Payment Successful!</h2>
+        <p class="text-muted mb-4">
+            Thank you for subscribing to Vidyaloka Premium.<br>
+            Your transaction of <strong>₹10,000</strong> was successful.
+        </p>
+
+        <!-- Logic for New Registrations (Unauthenticated) -->
+        <div sec:authorize="!isAuthenticated()" class="alert alert-warning mb-4" role="alert">
+            <i class="bi bi-hourglass-split me-2"></i>
+            <strong>Profile Under Review</strong><br>
+            Your account is currently pending admin approval. You will be able to login once an admin verifies your
+            details.
+        </div>
+        <a sec:authorize="!isAuthenticated()" href="/login" class="btn btn-primary btn-login">Go to Login</a>
+
+        <!-- Logic for Existing/Approved Users (Authenticated) -->
+        <div sec:authorize="isAuthenticated()" class="alert alert-success mb-4" role="alert">
+            <i class="bi bi-speedometer2 me-2"></i>
+            <strong>Redirecting to Dashboard...</strong><br>
+            Please wait while we take you to your dashboard.
+        </div>
+        <a sec:authorize="isAuthenticated()" href="/dashboard" class="btn btn-primary btn-login">Go to Dashboard Now</a>
+    </div>
+
+    <!-- Auto-redirect script for authenticated users -->
+    <div sec:authorize="isAuthenticated()">
+        <script>
+            setTimeout(function () {
+                window.location.href = '/dashboard';
+            }, 3000); // 3 seconds delay
+        </script>
+    </div>
+</body>
+
+</html>

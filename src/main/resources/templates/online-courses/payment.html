@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title th:text="'Payment for ' + ${course.name} + ' | Vidyaloka'">Payment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .payment-container {
+            max-width: 900px;
+            margin: 50px auto;
+        }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid #eee;
+            padding: 20px 30px;
+        }
+
+        .payment-summary {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .payment-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .secure-badge {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .payment-method.active {
+            border-color: #0d6efd;
+            background-color: #f0f7ff;
+        }
+
+        .payment-method {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #495057;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header (Matching Shiksha.com) -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="payment-container">
+        <div class="d-flex align-items-center mb-4">
+            <a href="javascript:history.back()" class="text-decoration-none text-secondary me-3">
+                <i class="bi bi-arrow-left fs-4"></i>
+            </a>
+            <h2 class="h4 m-0 fw-bold">Secure Checkout</h2>
+            <div class="ms-auto">
+                <div class="secure-badge">
+                    <i class="bi bi-shield-lock-fill me-2"></i> 100% Secure Payment
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Order Summary -->
+            <div class="col-md-5 order-md-2">
+                <div class="payment-summary">
+                    <h5 class="fw-bold mb-4">Order Summary</h5>
+                    <div class="d-flex gap-3 mb-4">
+                        <div
+                            style="width: 80px; height: 80px; background: #e9ecef; border-radius: 8px; overflow: hidden;">
+                            <img th:src="${course.institution.logoUrl != null ? course.institution.logoUrl : 'https://picsum.photos/seed/default/100/100'}"
+                                class="w-100 h-100 object-fit-cover">
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1" th:text="${course.name}">Course Name</h6>
+                            <p class="text-muted small mb-0" th:text="${course.institution.name}">Institution Name</p>
+                        </div>
+                    </div>
+
+                    <div class="border-top border-bottom py-3 mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-secondary">Course Fee</span>
+                            <span th:text="${'₹ ' + #numbers.formatDecimal(course.fees, 0, 'COMMA', 0, 'POINT')}">₹
+                                20,000</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-secondary">GST (18%)</span>
+                            <span
+                                th:text="${'₹ ' + #numbers.formatDecimal(course.fees * 0.18, 0, 'COMMA', 0, 'POINT')}">₹
+                                3,600</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-success">
+                            <span>Discount</span>
+                            <span>- ₹ 0</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-2">
+                        <span class="fw-bold fs-5">Total Amount</span>
+                        <span class="fw-bold fs-5 text-primary"
+                            th:text="${'₹ ' + #numbers.formatDecimal(course.fees * 1.18, 0, 'COMMA', 0, 'POINT')}">₹
+                            23,600</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Form -->
+            <div class="col-md-7 order-md-1">
+                <div class="payment-form">
+                    <h5 class="fw-bold mb-4">Select Payment Method</h5>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <div class="payment-method active">
+                                <i class="bi bi-credit-card fs-4 text-primary mb-2 d-block"></i>
+                                <span class="fw-bold small">Credit/Debit Card</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="payment-method">
+                                <i class="bi bi-upi fs-4 text-success mb-2 d-block"></i>
+                                <span class="fw-bold small">UPI / QR</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form th:action="@{/online-courses/{id}/process-payment(id=${course.id})}" method="post"
+                        id="paymentForm">
+
+                        <!-- Card Details Section -->
+                        <div id="cardDetails">
+                            <div class="mb-3">
+                                <label class="form-label">Card Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="bi bi-credit-card"></i></span>
+                                    <input type="text" class="form-control" name="cardNumber"
+                                        placeholder="0000 0000 0000 0000" maxlength="19" required
+                                        value="4242 4242 4242 4242">
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-control" name="expiry" placeholder="MM/YY"
+                                        maxlength="5" required value="12/28">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">CVV</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" name="cvv" placeholder="123"
+                                            maxlength="3" required value="123">
+                                        <span class="input-group-text bg-white"><i
+                                                class="bi bi-question-circle"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Card Holder Name</label>
+                                <input type="text" class="form-control" name="cardHolder" placeholder="Name on Card"
+                                    required value="Vidyaloka User">
+                            </div>
+                        </div>
+
+                        <!-- UPI Details Section (Hidden by default) -->
+                        <div id="upiDetails" style="display: none;">
+                            <div class="mb-4">
+                                <label class="form-label">UPI ID / VPA</label>
+                                <div class="input-group mb-2">
+                                    <input type="text" class="form-control" name="upiId" placeholder="username@upi"
+                                        disabled>
+                                    <button class="btn btn-outline-secondary" type="button">Verify</button>
+                                </div>
+                                <div class="form-text text-success"><i class="bi bi-check-circle-fill"></i> Verified
+                                    Name: Vidyaloka User</div>
+                            </div>
+
+                            <div class="text-center mb-4 p-3 bg-light rounded border">
+                                <p class="mb-2 fw-bold text-secondary">Scan QR Code</p>
+                                <div class="bg-white p-2 d-inline-block rounded border">
+                                    <i class="bi bi-qr-code-scan fs-1"></i>
+                                </div>
+                                <p class="small text-muted mt-2 mb-0">Scan with any UPI App</p>
+                            </div>
+                        </div>
+
+
+
+                        <button type="submit" class="btn btn-primary w-100 py-3 fw-bold fs-5" id="payButton">
+                            Pay <span
+                                th:text="${'₹ ' + #numbers.formatDecimal(course.fees * 1.18, 0, 'COMMA', 0, 'POINT')}">₹
+                                23,600</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processing Modal -->
+    <div class="modal fade" id="processingModal" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-5">
+                <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;"></div>
+                <h5 class="fw-bold">Processing Payment...</h5>
+                <p class="text-muted mb-0">Please do not close this window.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Payment Method Toggling
+        const cardMethod = document.querySelector('.payment-method:first-child'); // Assuming first is card based on HTML structure or adding IDs would be better, but selecting by index/class works if structure is stable.
+        const upiMethod = document.querySelector('.payment-method:last-child');
+
+        // Let's add IDs to parent cols or use more robust selection
+        const methodElements = document.querySelectorAll('.payment-method');
+        const cardEl = methodElements[0];
+        const upiEl = methodElements[1];
+
+        const cardDetails = document.getElementById('cardDetails');
+        const upiDetails = document.getElementById('upiDetails');
+
+        // Input groups
+        const cardInputs = cardDetails.querySelectorAll('input');
+        const upiInputs = upiDetails.querySelectorAll('input');
+
+        function selectMethod(method) {
+            // Reset classes
+            cardEl.classList.remove('active');
+            upiEl.classList.remove('active');
+
+            // Add active class
+            if (method === 'card') {
+                cardEl.classList.add('active');
+                cardDetails.style.display = 'block';
+                upiDetails.style.display = 'none';
+
+                // Enable card inputs, Disable UPI inputs
+                cardInputs.forEach(input => input.disabled = false);
+                upiInputs.forEach(input => input.disabled = true);
+            } else {
+                upiEl.classList.add('active');
+                cardDetails.style.display = 'none';
+                upiDetails.style.display = 'block';
+
+                // Disable card inputs, Enable UPI inputs
+                cardInputs.forEach(input => input.disabled = true);
+                upiInputs.forEach(input => input.disabled = false);
+            }
+        }
+
+        cardEl.addEventListener('click', () => selectMethod('card'));
+        upiEl.addEventListener('click', () => selectMethod('upi'));
+
+        // Form Submission
+        document.getElementById('paymentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var modal = new bootstrap.Modal(document.getElementById('processingModal'));
+            modal.show();
+
+            // Simulate processing delay
+            setTimeout(() => {
+                this.submit();
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>

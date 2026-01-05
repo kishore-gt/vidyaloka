@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Saved Items - Student Dashboard - Vidyaloka</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .bookmark-card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--shiksha-border);
+            margin-bottom: 20px;
+        }
+
+        .bookmark-type-pill {
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="shiksha-header">
+        <div class="header-top-section">
+            <div class="container">
+                <div class="top-bar d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center flex-grow-1">
+                        <a href="/" class="logo text-decoration-none me-4">
+                            <h2 class="m-0 d-flex align-items-center">
+                                <i class="bi bi-mortarboard-fill me-2" style="color: white; font-size: 24px;"></i>
+                                <span style="color: white;">Vidyaloka</span>
+                            </h2>
+                        </a>
+                    </div>
+                    <div class="auth-links">
+                        <span class="text-white me-3">Welcome, <span sec:authentication="name"
+                                class="fw-bold">Student</span></span>
+                        <a href="/student/dashboard" class="btn-login">Dashboard</a>
+                        <a href="/" class="btn-login">Home</a>
+                        <form th:action="@{/logout}" method="post" style="display: inline;">
+                            <button type="submit" class="btn-signup"
+                                style="background: none; border: none; color: white; padding: 5px 10px;">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-1" style="color: var(--shiksha-dark);">Saved Items</h2>
+                <p class="text-muted mb-0 small">
+                    All your bookmarked colleges, courses, exams and articles in one place
+                    <span class="badge bg-primary ms-2" th:text="'Total: ' + ${totalBookmarks}">Total: 0</span>
+                </p>
+            </div>
+
+            <form method="get" action="/student/bookmarks" class="d-flex gap-2">
+                <select class="form-select form-select-sm" name="type">
+                    <option value="">All Types</option>
+                    <option value="INSTITUTION" th:selected="${selectedType == 'INSTITUTION'}">Institutions</option>
+                    <option value="COURSE" th:selected="${selectedType == 'COURSE'}">Courses</option>
+                    <option value="EXAM" th:selected="${selectedType == 'EXAM'}">Exams</option>
+                    <option value="ARTICLE" th:selected="${selectedType == 'ARTICLE'}">Articles</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-outline-secondary">Filter</button>
+            </form>
+        </div>
+
+        <div th:if="${param.success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-2"></i>Bookmark added successfully!
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div th:if="${param.deleted}" class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="bi bi-info-circle me-2"></i>Bookmark removed successfully!
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div th:if="${param.error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i>An error occurred. Please try again.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Bookmarks List -->
+        <div th:if="${bookmarks != null and !bookmarks.empty}">
+            <div th:each="bookmark : ${bookmarks}" class="bookmark-card">
+                <div class="card border-0">
+                    <div class="card-body d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="bi bi-bookmark-fill text-warning me-2"></i>
+                                <a th:href="@{/institutions/{id}(id=${bookmark.entityId})}"
+                                   th:if="${bookmark.bookmarkType == T(com.vidyaloka.model.Bookmark.BookmarkType).INSTITUTION}"
+                                   class="fw-bold text-decoration-none"
+                                   th:text="${bookmark.entityName}">Institution</a>
+
+                                <span th:if="${bookmark.bookmarkType != T(com.vidyaloka.model.Bookmark.BookmarkType).INSTITUTION}"
+                                      class="fw-bold" th:text="${bookmark.entityName}">Item</span>
+                            </div>
+                            <div class="small text-muted mb-1">
+                                <span class="badge bg-light text-dark border bookmark-type-pill"
+                                      th:text="${bookmark.bookmarkType}">TYPE</span>
+                                <span th:if="${bookmark.category != null}" class="ms-2 small text-muted">
+                                    Category: <span th:text="${bookmark.category}">CATEGORY</span>
+                                </span>
+                            </div>
+                            <div class="small text-muted" th:if="${bookmark.notes != null and !bookmark.notes.isEmpty()}">
+                                <i class="bi bi-sticky me-1"></i><span th:text="${#strings.abbreviate(bookmark.notes, 100)}">Notes</span>
+                            </div>
+                        </div>
+                        <div>
+                            <form th:action="@{/student/bookmarks/{id}/delete(id=${bookmark.id})}" method="post"
+                                  onsubmit="return confirm('Remove this bookmark?');">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                <input type="hidden" name="type" th:value="${bookmark.bookmarkType}" />
+                                <input type="hidden" name="entityId" th:value="${bookmark.entityId}" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div th:if="${bookmarks == null or bookmarks.empty}" class="text-center py-5">
+            <i class="bi bi-bookmark" style="font-size: 4rem; color: #dee2e6;"></i>
+            <h4 class="mt-3 mb-2" style="color: var(--shiksha-dark);">No Saved Items Yet</h4>
+            <p class="text-muted mb-4">Bookmark institutions, courses, exams and articles to quickly find them later.</p>
+            <a href="/institutions" class="btn" style="background: var(--shiksha-orange); color: white;">
+                <i class="bi bi-building me-2"></i>Browse Colleges
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+
+

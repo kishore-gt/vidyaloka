@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Successful | Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <!-- Header -->
+    <!-- Header (Matching Shiksha.com) -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 text-center">
+                    <div class="card-body p-5">
+                        <div class="mb-4">
+                            <i class="bi bi-check-circle-fill text-success" style="font-size: 80px;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-3">Application Submitted!</h2>
+                        <p class="text-muted mb-4" th:text="${success}">Success message...</p>
+                        <hr class="my-4">
+                        <p class="small text-muted mb-4">The admission office of <strong
+                                th:text="${institution.name}">College</strong> will contact you soon for further steps.
+                        </p>
+                        <div class="d-grid gap-2">
+                            <a th:href="@{/institutions/{id}(id=${institution.id})}"
+                                class="btn btn-primary fw-bold">Return to College Profile</a>
+                            <a href="/" class="btn btn-outline-secondary">Go to Homepage</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

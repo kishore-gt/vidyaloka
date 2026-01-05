@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Universities Abroad - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="shiksha-header">
+        <div class="header-top-section">
+            <div class="container">
+                <div class="top-bar d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center flex-grow-1">
+                        <a href="/" class="logo text-decoration-none me-4">
+                            <h2 class="m-0 d-flex align-items-center">
+                                <i class="bi bi-mortarboard-fill me-2" style="color: white; font-size: 24px;"></i>
+                                <span style="color: white;">Vidyaloka</span>
+                            </h2>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-light py-5 mb-4">
+        <div class="container text-center">
+            <h1 class="fw-bold display-5">Find Universities Abroad</h1>
+            <p class="lead">Explore top-ranked universities across the globe</p>
+
+            <div class="d-flex justify-content-center gap-2 mt-4 flex-wrap">
+                <a href="/study-abroad/universities" class="btn btn-outline-dark"
+                    th:classappend="${country == null ? 'active' : ''}">All</a>
+                <a th:each="c : ${countries}" th:href="@{/study-abroad/universities(country=${c})}"
+                    class="btn btn-outline-primary" th:text="${c}"
+                    th:classappend="${country == c ? 'active' : ''}">Country</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <div class="row g-4" th:if="${institutions != null and !institutions.isEmpty()}">
+            <div class="col-md-4" th:each="inst : ${institutions}">
+                <div class="college-card h-100">
+                    <div class="college-img" th:style="'background-image: url(' + ${inst.imageUrl} + ');'"></div>
+                    <div class="college-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div class="badge bg-info text-white" th:text="${inst.type}">UNIVERSITY</div>
+                            <div class="badge bg-secondary text-white" th:text="${inst.country}">COUNTRY</div>
+                        </div>
+                        <h5 class="fw-bold mb-1" th:text="${inst.name}">University Name</h5>
+                        <div class="text-muted small mb-2"><i class="bi bi-geo-alt-fill text-danger"></i> <span
+                                th:text="${inst.location}">Location</span></div>
+                        <p class="small text-muted mb-3" th:text="${#strings.abbreviate(inst.description, 100)}">Desc
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                            <div>
+                                <!-- Rating Removed -->
+                            </div>
+                            <a th:href="@{/institutions/{id}(id=${inst.id})}"
+                                class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center py-5" th:if="${institutions == null or institutions.isEmpty()}">
+            <i class="bi bi-emoji-frown display-1 text-muted"></i>
+            <h3 class="mt-3 text-muted">No universities found.</h3>
+            <p>Try selecting a different country.</p>
+            <a href="/study-abroad" class="btn btn-primary mt-3">Back to Study Abroad Home</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

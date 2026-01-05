@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        .register-container {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .register-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .student-fields {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .student-fields.active {
+            display: block;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--shiksha-blue);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-header h2 {
+            color: var(--shiksha-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--shiksha-dark);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid var(--shiksha-border);
+            border-radius: 6px;
+            padding: 12px 15px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--shiksha-orange);
+            box-shadow: 0 0 0 0.2rem rgba(255, 102, 0, 0.25);
+        }
+
+        .role-info {
+            background: #f8f9fa;
+            border-left: 3px solid var(--shiksha-orange);
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--shiksha-gray);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <!-- Header (Matching Shiksha.com) -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h2>Create Your Account</h2>
+                <p class="text-muted small">Join Vidyaloka to discover the best educational opportunities</p>
+            </div>
+
+            <div th:if="${error}" class="alert alert-danger">
+                <i class="bi bi-exclamation-circle me-2"></i><span th:text="${error}">Error message</span>
+            </div>
+
+            <form th:action="@{/register}" th:object="${user}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" th:field="*{username}" required
+                        placeholder="Choose a username">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" th:field="*{email}" required
+                        placeholder="Enter your email">
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" th:field="*{password}" required
+                        placeholder="Create a password">
+                    <small class="text-muted">Must be at least 6 characters</small>
+                </div>
+                <div class="mb-3">
+                    <label for="role" class="form-label">Register As</label>
+                    <select class="form-select" id="role" th:field="*{role}" required onchange="toggleStudentFields()">
+                        <option value="">Select Role</option>
+                        <option value="STUDENT">Student</option>
+                        <option value="PARENT">Parent</option>
+                        <option value="INSTITUTION">School/College/University</option>
+                    </select>
+                    <div class="role-info">
+                        <strong>Note:</strong> Students and Parents can browse and search. Institutions can manage their
+                        profile and respond to queries.
+                    </div>
+
+                    <!-- Membership Agreement Section (Hidden by default) -->
+                    <div id="membershipSection" style="display: none;" class="mt-4 p-3 bg-light border rounded">
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="membershipAgreement"
+                                name="membershipAgreement">
+                            <label class="form-check-label fw-bold text-dark" for="membershipAgreement">
+                                I agree to the Yearly Premium Membership of ₹10,000
+                            </label>
+                        </div>
+
+                        <div class="membership-benefits">
+                            <h6 class="text-primary fw-bold"><i class="bi bi-gem me-2"></i>Why Premium Membership?</h6>
+                            <p class="small text-muted mb-2">
+                                By subscribing, you unlock a comprehensive suite of tools designed to elevate your
+                                institution:
+                            </p>
+                            <ul class="small text-muted ps-3 mb-0">
+                                <li class="mb-1"><strong>End-to-End Management:</strong> We take care of all
+                                    administrative logistics, allowing you to focus on education.</li>
+                                <li class="mb-1"><strong>Quality Student Reach:</strong> Connect with verified,
+                                    high-potential students who are the right fit for your programs.</li>
+                                <li class="mb-1"><strong>Enhanced Visibility:</strong> Get featured placement and higher
+                                    visibility in search results.</li>
+                                <li><strong>Growth Partnership:</strong> We act as your partner in improving student
+                                    outcomes and institutional reputation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Institution Registration Fields -->
+                <div id="institutionFields" class="student-fields">
+                    <div class="section-title">
+                        <i class="bi bi-building me-2"></i>Institute Details
+                    </div>
+                    <p class="text-muted small mb-3">Register your institute to reach thousands of students.</p>
+                    <div class="alert alert-info border-0 bg-soft-primary text-primary shadow-sm mb-4">
+                        <i class="bi bi-star-fill me-2 text-warning"></i>
+                        <strong>Premium Membership:</strong> A yearly subscription fee of <strong>₹10,000</strong> is
+                        required to activate your institution profile.
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="instituteName" class="form-label">Institute Name <span
+                                class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="instituteName" name="instituteName"
+                            placeholder="e.g., Indian Institute of Technology, Delhi">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="contactPerson" class="form-label">Contact Person Name</label>
+                            <input type="text" class="form-control" id="contactPerson" name="contactPerson"
+                                placeholder="Name of admission officer/admin">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="mobileNumber" class="form-label">Official Mobile Number</label>
+                            <input type="tel" class="form-control" id="mobileNumber" name="mobileNumber"
+                                placeholder="10-digit mobile number">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="city" class="form-label">City</label>
+                            <input type="text" class="form-control" id="city" name="city" placeholder="e.g., Mumbai">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="instituteType" class="form-label">Institute Category</label>
+                            <select class="form-select" id="instituteType" name="instituteType">
+                                <option value="">Select Category</option>
+                                <option value="COLLEGE">College</option>
+                                <option value="UNIVERSITY">University</option>
+                                <option value="SCHOOL">School</option>
+                                <option value="NURSERY_SCHOOL">Nursery/Preschool</option>
+                                <option value="VOCATIONAL_INSTITUTE">Vocational Institute</option>
+                                <option value="COACHING">Coaching Institute</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grade Range Field (Visible for Schools) -->
+                    <div class="row" id="gradeRangeRow" style="display: none;">
+                        <div class="col-md-12 mb-3">
+                            <label for="gradeRange" class="form-label">Grade Range <span
+                                    class="text-danger">*</span></label>
+                            <select class="form-select" id="gradeRange" name="gradeRange">
+                                <option value="">Select Value</option>
+                                <option value="1-12">Class 1 - 12</option>
+                                <option value="1-10">Class 1 - 10</option>
+                                <option value="11-12">Class 11 - 12</option>
+                                <option value="Pre-Primary">Pre-Primary / Nursery</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Card Display Preferences -->
+                    <div class="mb-3">
+                        <label class="form-label d-block">Public Card Display Preferences</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="showFeesPreference"
+                                name="showFeesPreference" value="true" checked>
+                            <label class="form-check-label small" for="showFeesPreference">Show Fees</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="showPlacementsPreference"
+                                name="showPlacementsPreference" value="true" checked>
+                            <label class="form-check-label small" for="showPlacementsPreference">Show Placements</label>
+                        </div>
+                        <div class="mt-1">
+                            <small class="text-muted">Choose which information you want to display on your institution's
+                                profile card.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Education & Qualification Fields -->
+                <div id="studentFields" class="student-fields">
+                    <div class="section-title">
+                        <i class="bi bi-mortarboard me-2"></i>Education & Qualification Details
+                    </div>
+                    <p class="text-muted small mb-3">Help us recommend the best colleges for you by providing your
+                        education details.</p>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="currentEducationLevel" class="form-label">Current Education Level</label>
+                            <select class="form-select" id="currentEducationLevel" name="currentEducationLevel">
+                                <option value="">Select Level</option>
+                                <option value="Nursery">Nursery / Pre-Primary</option>
+                                <option value="10th">10th (Matriculation)</option>
+                                <option value="12th">12th (Intermediate)</option>
+                                <option value="Graduate">Graduate (UG)</option>
+                                <option value="Post Graduate">Post Graduate (PG)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="qualificationPercentage" class="form-label">Qualification
+                                Percentage/CGPA</label>
+                            <input type="number" class="form-control" id="qualificationPercentage"
+                                name="qualificationPercentage" placeholder="e.g., 85.5" step="0.1" min="0" max="100">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="qualificationName" class="form-label">Qualification Name</label>
+                            <input type="text" class="form-control" id="qualificationName" name="qualificationName"
+                                placeholder="e.g., CBSE 12th, B.Tech CSE">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="boardOrUniversity" class="form-label">Board/University</label>
+                            <input type="text" class="form-control" id="boardOrUniversity" name="boardOrUniversity"
+                                placeholder="e.g., CBSE, State Board, University Name">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="streamOrField" class="form-label">Stream/Field</label>
+                            <select class="form-select" id="streamOrField" name="streamOrField">
+                                <option value="">Select Stream</option>
+                                <option value="Science">Science</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Arts">Arts</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Management">Management</option>
+                                <option value="Arts &amp; Design">Arts &amp; Design</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="interestedField" class="form-label">Interested Field/Course <span
+                                    class="text-danger">*</span></label>
+                            <select class="form-select" id="interestedField" name="interestedField">
+                                <option value="">Select Interested Field</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Medical">Medical</option>
+                                <option value="MBA">MBA</option>
+                                <option value="Law">Law</option>
+                                <option value="Design">Design</option>
+                                <option value="Arts">Arts</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Science">Science</option>
+                                <option value="Education">Education</option>
+                            </select>
+                            <small class="text-muted">This helps us recommend relevant colleges</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="examScores" class="form-label">Exam Scores (Optional)</label>
+                        <input type="text" class="form-control" id="examScores" name="examScores"
+                            placeholder="e.g., JEE Main: 5000, NEET: 250, CAT: 95 percentile">
+                        <small class="text-muted">Enter exam name and score/rank separated by commas</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="preferredLocation" class="form-label">Preferred Location</label>
+                            <input type="text" class="form-control" id="preferredLocation" name="preferredLocation"
+                                placeholder="e.g., Delhi, Mumbai, Any">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="budgetRange" class="form-label">Budget Range (Optional)</label>
+                            <select class="form-select" id="budgetRange" name="budgetRange">
+                                <option value="">Any</option>
+                                <option value="Below 500000">Below ₹5 Lakhs</option>
+                                <option value="500000-1000000">₹5 - ₹10 Lakhs</option>
+                                <option value="1000000-2000000">₹10 - ₹20 Lakhs</option>
+                                <option value="2000000-5000000">₹20 - ₹50 Lakhs</option>
+                                <option value="Above 5000000">Above ₹50 Lakhs</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="careerGoals" class="form-label">Career Goals / Post-Study Plans <span
+                                class="text-danger">*</span></label>
+                        <textarea class="form-control" id="careerGoals" name="careerGoals" rows="3"
+                            placeholder="e.g., I want to become a Software Engineer at a top tech company, specialize in AI/ML, or start my own startup."
+                            th:text="${studentProfile.careerGoals}"></textarea>
+                        <small class="text-muted">Describing your goals helps our AI recommend the best path for
+                            you.</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                    <i class="bi bi-person-plus me-2"></i>Create Account
+                </button>
+            </form>
+
+            <div class="text-center">
+                <p class="small text-muted mb-0">
+                    Already have an account? <a href="/login" class="text-decoration-none"
+                        style="color: var(--shiksha-orange); font-weight: 600;">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p class="small mb-0">&copy; 2024 Vidyaloka. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        function toggleStudentFields() {
+            const roleSelect = document.getElementById('role');
+            const studentFields = document.getElementById('studentFields');
+            const institutionFields = document.getElementById('institutionFields');
+            const membershipSection = document.getElementById('membershipSection');
+            const membershipCheckbox = document.getElementById('membershipAgreement');
+            const submitBtn = document.querySelector('button[type="submit"]');
+
+            // Reset all
+            studentFields.classList.remove('active');
+            if (institutionFields) institutionFields.classList.remove('active');
+            if (membershipSection) membershipSection.style.display = 'none';
+            if (membershipCheckbox) membershipCheckbox.checked = false; // Reset checkbox
+
+            // Reset button text default
+            submitBtn.innerHTML = '<i class="bi bi-person-plus me-2"></i>Create Account';
+
+            if (roleSelect.value === 'STUDENT') {
+                studentFields.classList.add('active');
+            } else if (roleSelect.value === 'INSTITUTION') {
+                // Show membership section but KEEP institution fields HIDDEN until checked
+                if (membershipSection) membershipSection.style.display = 'block';
+                // Change button text for Institution
+                submitBtn.innerHTML = '<i class="bi bi-building me-2"></i>Register';
+            }
+        }
+
+        // Toggle Institution Fields based on Checkbox
+        const membershipCheckbox = document.getElementById('membershipAgreement');
+        if (membershipCheckbox) {
+            membershipCheckbox.addEventListener('change', function () {
+                const institutionFields = document.getElementById('institutionFields');
+                if (this.checked) {
+                    institutionFields.classList.add('active');
+                } else {
+                    institutionFields.classList.remove('active');
+                }
+                if (this.checked) {
+                    institutionFields.classList.add('active');
+                    // Trigger type check to show/hide grade range if type is already selected
+                    const typeSelect = document.getElementById('instituteType');
+                    if (typeSelect) typeSelect.dispatchEvent(new Event('change'));
+                } else {
+                    institutionFields.classList.remove('active');
+                }
+            });
+        }
+
+        // Toggle Grade Range based on Institute Type
+        const instituteTypeSelect = document.getElementById('instituteType');
+        if (instituteTypeSelect) {
+            instituteTypeSelect.addEventListener('change', function () {
+                const gradeRangeRow = document.getElementById('gradeRangeRow');
+                const val = this.value;
+                if (val === 'SCHOOL' || val === 'NURSERY_SCHOOL' || val === 'K12') {
+                    gradeRangeRow.style.display = 'block';
+                } else {
+                    gradeRangeRow.style.display = 'none';
+                    document.getElementById('gradeRange').value = ""; // Reset
+                }
+            });
+        }
+
+        // Form Validation
+        document.querySelector('form').addEventListener('submit', function (e) {
+            const roleSelect = document.getElementById('role');
+            const membershipCheckbox = document.getElementById('membershipAgreement');
+
+            if (roleSelect.value === 'INSTITUTION') {
+                if (!membershipCheckbox.checked) {
+                    e.preventDefault();
+                    alert('Please agree to the Premium Membership terms to proceed.');
+                    membershipCheckbox.focus();
+                }
+            }
+        });
+
+        // Check on page load in case of form errors
+        document.addEventListener('DOMContentLoaded', function () {
+            toggleStudentFields();
+        });
+    </script>
+</body>
+
+</html>

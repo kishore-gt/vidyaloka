@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Article - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container mt-5 mb-5">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Edit Article</h4>
+                <a href="/admin/articles" class="btn btn-sm btn-light">Back</a>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/admin/articles/{id}/edit(id=${article.id})}" th:object="${article}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Article Title</label>
+                        <input type="text" class="form-control" th:field="*{title}" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Author</label>
+                            <input type="text" class="form-control" th:field="*{author}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" th:field="*{category}">
+                                <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Summary (Short Description)</label>
+                        <textarea class="form-control" th:field="*{summary}" rows="2"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Content (Full Text)</label>
+                        <textarea class="form-control" th:field="*{content}" rows="8"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tags (Comma Separated)</label>
+                        <input type="text" class="form-control" th:field="*{tags}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Image URL</label>
+                        <input type="url" class="form-control" th:field="*{imageUrl}">
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" th:field="*{isLive}">
+                        <label class="form-check-label">Publish Live</label>
+                    </div>
+
+                    <!-- Hidden: PublishedDate, ViewCount -->
+                    <input type="hidden" th:field="*{publishedDate}">
+                    <input type="hidden" th:field="*{viewCount}">
+
+                    <button type="submit" class="btn btn-dark w-100">Update Article</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Exam Details - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header (Matching Shiksha.com) -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="container mt-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/exams">Exams</a></li>
+                <li class="breadcrumb-item active" th:text="${exam.name}">Exam</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-md-8">
+                <h1 class="mb-3" th:text="${exam.name}">Exam Name</h1>
+                <p class="lead" th:text="${exam.description}">Description</p>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Important Dates</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <tr th:if="${exam.registrationStartDate != null}">
+                                <td><strong>Registration Start</strong></td>
+                                <td th:text="${#temporals.format(exam.registrationStartDate, 'dd MMM yyyy')}">Date</td>
+                            </tr>
+                            <tr th:if="${exam.registrationEndDate != null}">
+                                <td><strong>Registration End</strong></td>
+                                <td th:text="${#temporals.format(exam.registrationEndDate, 'dd MMM yyyy')}">Date</td>
+                            </tr>
+                            <tr th:if="${exam.examDate != null}">
+                                <td><strong>Exam Date</strong></td>
+                                <td th:text="${#temporals.format(exam.examDate, 'dd MMM yyyy')}">Date</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Eligibility</h5>
+                    </div>
+                    <div class="card-body">
+                        <p th:text="${exam.eligibility}">Eligibility criteria</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4" th:if="${exam.syllabus != null}">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Syllabus</h5>
+                    </div>
+                    <div class="card-body">
+                        <p th:text="${exam.syllabus}">Syllabus details</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4" th:if="${exam.examPattern != null}">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Exam Pattern</h5>
+                    </div>
+                    <div class="card-body">
+                        <p th:text="${exam.examPattern}">Exam pattern</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card sticky-top" style="top: 20px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Quick Info</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><strong>Conducting Body:</strong> <span
+                                    th:text="${exam.conductingBody}">Body</span></li>
+                            <li class="mb-2"><strong>Level:</strong> <span th:text="${exam.examLevel}">Level</span></li>
+                            <li class="mb-2"><strong>Category:</strong> <span th:text="${exam.category}">Category</span>
+                            </li>
+                        </ul>
+                        <a th:href="${exam.officialWebsite}" target="_blank" class="btn btn-primary w-100"
+                            th:if="${exam.officialWebsite != null}">
+                            Visit Official Website <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light py-4 mt-5 border-top">
+        <div class="container text-center">
+            <p class="text-muted small">&copy; 2024 Vidyaloka. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Add New Course - Institution Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="bg-white shadow-sm mb-4">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center py-3">
+                <h4 class="mb-0">Add New Course</h4>
+                <a href="/institution/profile/edit" class="btn btn-outline-secondary btn-sm">Back to Edit Profile</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form th:action="@{/institution/courses/new}" th:object="${course}" method="post">
+
+                    <div class="row g-3">
+                        <!-- Course Name -->
+                        <div class="col-md-12">
+                            <label class="form-label">Course Name</label>
+                            <input type="text" class="form-control" th:field="*{name}" required
+                                placeholder="e.g. B.Tech Computer Science">
+                        </div>
+
+                        <!-- Basic Details -->
+                        <div class="col-md-4">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" th:field="*{category}">
+                                <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Degree Level</label>
+                            <select class="form-select" th:field="*{degree}">
+                                <option th:each="deg : ${degrees}" th:value="${deg}" th:text="${deg}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Mode</label>
+                            <select class="form-select" th:field="*{mode}">
+                                <option th:each="m : ${modes}" th:value="${m}" th:text="${m}"></option>
+                            </select>
+                        </div>
+
+                        <!-- Fees & Duration -->
+                        <div class="col-md-4">
+                            <label class="form-label">Total Fees</label>
+                            <input type="number" step="0.01" class="form-control" th:field="*{fees}"
+                                placeholder="e.g. 500000">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Seats</label>
+                            <input type="number" class="form-control" th:field="*{seats}" placeholder="e.g. 60">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Duration</label>
+                            <input type="text" class="form-control" th:field="*{duration}" placeholder="e.g. 4 Years">
+                        </div>
+
+                        <!-- Descriptions -->
+                        <div class="col-md-6">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" th:field="*{description}" rows="4"
+                                placeholder="Course overview..."></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Eligibility</label>
+                            <textarea class="form-control" th:field="*{eligibility}" rows="4"
+                                placeholder="Minimum requirements..."></textarea>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Admission Process</label>
+                            <textarea class="form-control" th:field="*{admissionProcess}" rows="3"
+                                placeholder="Steps to apply..."></textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Specializations</label>
+                            <input type="text" class="form-control" th:field="*{specializations}"
+                                placeholder="AI, Data Science, etc. (comma separated)">
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="/institution/profile/edit" class="btn btn-light">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Add Course</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

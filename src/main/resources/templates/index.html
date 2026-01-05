@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidyaloka - Find Colleges, Courses &amp; Exams</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f8f9fa;
+        }
+
+        /* Featured Institutions Section - Enhanced */
+        .featured-institutions-wrapper {
+            position: relative;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 50px 0;
+            margin: 30px 0;
+            border-top: 3px solid var(--shiksha-orange);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .featured-section-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .featured-section-header h2 {
+            color: var(--shiksha-blue);
+            font-weight: 700;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .featured-section-header p {
+            color: var(--shiksha-gray);
+            font-size: 14px;
+        }
+
+        .featured-cards-container {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 20px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .featured-cards-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .featured-cards-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .featured-cards-container::-webkit-scrollbar-thumb {
+            background: var(--shiksha-orange);
+            border-radius: 10px;
+        }
+
+        .featured-cards-container::-webkit-scrollbar-thumb:hover {
+            background: var(--shiksha-orange-hover);
+        }
+
+        .featured-institution-card {
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-institution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--shiksha-orange), var(--shiksha-blue));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .featured-institution-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .featured-institution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--shiksha-orange);
+        }
+
+        .featured-card-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--shiksha-blue);
+            margin-bottom: 18px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .featured-card-logo[style*="background-image"] {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .featured-card-logo[style*="background-image"] span {
+            display: none;
+        }
+
+        .featured-card-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--shiksha-dark);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .featured-card-location {
+            font-size: 14px;
+            color: var(--shiksha-light-gray);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .featured-card-location i {
+            color: var(--shiksha-orange);
+            margin-right: 5px;
+        }
+
+        .featured-card-highlight {
+            font-size: 13px;
+            color: var(--shiksha-gray);
+            line-height: 1.6;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .featured-card-highlight strong {
+            color: var(--shiksha-orange);
+            font-weight: 700;
+        }
+
+        .btn-learn-more {
+            background: linear-gradient(135deg, var(--shiksha-orange) 0%, var(--shiksha-orange-hover) 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(255, 102, 0, 0.3);
+        }
+
+        .btn-learn-more:hover {
+            background: linear-gradient(135deg, var(--shiksha-orange-hover) 0%, var(--shiksha-orange) 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.4);
+        }
+
+        /* Live Updates Section */
+        .live-updates-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .live-update-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .live-update-item:last-child {
+            border-bottom: none;
+        }
+
+        .live-badge {
+            background: #dc3545;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .live-update-content {
+            flex: 1;
+        }
+
+        .live-update-content a {
+            color: var(--shiksha-dark);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .live-update-content a:hover {
+            color: var(--shiksha-orange);
+        }
+
+        /* Section Headers - Enhanced */
+        .section-header {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--shiksha-blue);
+            margin: 0;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--shiksha-orange);
+            border-radius: 2px;
+        }
+
+        /* Quick Stats Section */
+        .quick-stats {
+            background: linear-gradient(135deg, var(--shiksha-blue) 0%, #0056b3 100%);
+            color: white;
+            padding: 40px 0;
+            margin: 40px 0;
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--shiksha-orange);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        /* Enhanced Cards */
+        .resource-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .resource-card:hover {
+            border-color: var(--shiksha-orange);
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .resource-card strong {
+            color: var(--shiksha-blue);
+            font-size: 16px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .resource-card p {
+            color: var(--shiksha-gray);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* Enhanced Exam List Grid */
+        .exam-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .exam-link-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--shiksha-dark);
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: block;
+        }
+
+        .exam-link-item:hover {
+            border-color: var(--shiksha-orange);
+            background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+            color: var(--shiksha-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.15);
+        }
+
+        /* Enhanced Predictor Cards */
+        .predictor-carousel-wrapper {
+            margin-top: 25px;
+        }
+
+        .predictor-cards-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px;
+            scroll-behavior: smooth;
+        }
+
+        .predictor-card {
+            min-width: 200px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-decoration: none;
+            color: var(--shiksha-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .predictor-card:hover {
+            border-color: var(--shiksha-orange);
+            background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 102, 0, 0.2);
+        }
+
+        .predictor-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .predictor-card strong {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--shiksha-blue);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Enhanced Trending List */
+        .trending-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .trending-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--shiksha-dark);
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .trending-item:hover {
+            border-color: var(--shiksha-orange);
+            background: var(--shiksha-orange);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+        }
+
+        /* Featured Section with Vertical Label (Shiksha Exact Style) */
+        .featured-section-wrapper {
+            position: relative;
+            background: white;
+            margin: 0;
+            border-top: 1px solid var(--shiksha-border);
+            display: flex;
+        }
+
+        .featured-vertical-label {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 60px;
+            background: #e8e8e8;
+            /* Light gray background matching Shiksha.com */
+            color: var(--shiksha-dark);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            z-index: 10;
+        }
+
+        .featured-college-banner-wrapper {
+            margin-left: 60px;
+            background: white;
+            width: calc(100% - 60px);
+        }
+
+        .featured-college-banner {
+            padding: 25px 0;
+            border-bottom: 1px solid var(--shiksha-border);
+        }
+
+        .featured-college-logo {
+            margin-bottom: 10px;
+        }
+
+        .featured-college-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--shiksha-dark);
+            margin-bottom: 5px;
+        }
+
+        .featured-college-location {
+            font-size: 14px;
+            color: var(--shiksha-gray);
+            margin-bottom: 5px;
+        }
+
+        .featured-college-link {
+            font-size: 13px;
+            color: var(--shiksha-blue);
+            text-decoration: none;
+        }
+
+        .featured-college-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-learn-more-featured {
+            background: var(--shiksha-orange);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .btn-learn-more-featured:hover {
+            background: var(--shiksha-orange-hover);
+            color: white;
+        }
+
+        /* Category Tabs Shiksha Style */
+        .category-tabs-shiksha {
+            background: white;
+            border-bottom: 1px solid var(--shiksha-border);
+            padding: 0;
+        }
+
+        .category-tabs-nav {
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+
+        .category-tab {
+            padding: 15px 25px;
+            color: var(--shiksha-gray);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .category-tab:hover {
+            color: var(--shiksha-blue);
+        }
+
+        .category-tab.active {
+            color: var(--shiksha-navbar);
+            /* Teal color for active tab */
+            border-bottom-color: var(--shiksha-navbar);
+        }
+
+        .category-tab:hover {
+            color: var(--shiksha-navbar);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="shiksha-header">
+        <div class="header-top-section">
+            <div class="container">
+                <div class="top-bar d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center flex-grow-1">
+                        <a href="/" class="logo text-decoration-none me-4">
+                            <h2 class="m-0 d-flex align-items-center">
+                                <i class="bi bi-mortarboard-fill me-2" style="color: white; font-size: 24px;"></i>
+                                <span style="color: white;">Vidyaloka</span>
+                            </h2>
+                        </a>
+                        <div class="main-search-bar d-none d-md-flex flex-grow-1">
+                            <input type="text" id="mainSearch"
+                                placeholder="Search Colleges, Courses, Exams, QnA, &amp; Articles">
+                            <button onclick="handleMainSearch()">Search</button>
+                        </div>
+                    </div>
+                    <div class="auth-links">
+                        <span sec:authorize="!isAuthenticated()">
+                            <a href="/login" class="btn-login">Login</a>
+                            <a href="/register" class="btn-signup">Sign Up</a>
+                        </span>
+                        <span sec:authorize="isAuthenticated()">
+                            <a href="/dashboard" class="btn btn-outline-primary btn-sm me-2">Dashboard</a>
+                            <span class="text-white me-2">Welcome, <span sec:authentication="name"
+                                    class="fw-bold">User</span></span>
+                            <form th:action="@{/logout}" method="post" style="display: inline;">
+                                <button type="submit"
+                                    class="btn btn-link text-decoration-none p-0 text-white fw-bold">Logout</button>
+                            </form>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-links d-none d-md-block">
+            <div class="container">
+                <a href="/institutions?type=NURSERY_SCHOOL" class="nav-item">Nursery</a>
+                <a href="/exams?category=mba" class="nav-item">MBA</a>
+                <a href="/exams?category=engineering" class="nav-item">Engineering</a>
+                <a href="/exams?category=medical" class="nav-item">Medical</a>
+                <a href="/exams?category=design" class="nav-item">Design</a>
+                <a href="/courses" class="nav-item">More</a>
+                <a href="/study-abroad" class="nav-item">Study Abroad</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Carousel Section (Shiksha Exact Style) -->
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+            <!-- Slide 1 - Main Hero with Featured College -->
+            <div class="carousel-item active">
+                <div class="hero-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1920&h=600&fit=crop&q=80'); background-position: center; background-size: cover;">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content container">
+                        <h1 class="hero-title">Find Colleges, Courses &amp; Exams that are Best for You</h1>
+                        <p class="hero-stats mb-4" style="font-size: 16px; color: white; font-weight: 500;">
+                            <strong>66,000+</strong> Colleges • <strong>4,70,000+</strong> Courses •
+                            <strong>6,80,000+</strong> Reviews • <strong>1,150+</strong> Exams
+                        </p>
+                        <form action="/search" method="get" class="hero-search-box">
+                            <input type="text" name="q"
+                                placeholder="Search Colleges, Courses, Exams, Questions and Articles">
+                            <button type="submit">Search</button>
+                        </form>
+                        <div class="mt-3" th:if="${featuredInstitutions != null and !featuredInstitutions.isEmpty()}">
+                            <a th:href="@{/institutions/{id}(id=${featuredInstitutions[0].id})}"
+                                class="text-white text-decoration-none" style="font-size: 14px;">
+                                <span th:text="${featuredInstitutions[0].name}">College Name</span>
+                                <span> (view details)</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 - University Campus Banner (Unsplash) -->
+            <div class="carousel-item">
+                <div class="hero-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1920&h=600&fit=crop&q=80'); background-position: center; background-size: cover;">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content container">
+                        <h1 class="hero-title">Find Colleges, Courses &amp; Exams that are Best for You</h1>
+                        <p class="hero-stats mb-4" style="font-size: 16px; color: white; font-weight: 500;">
+                            <strong>66,000+</strong> Colleges • <strong>4,70,000+</strong> Courses •
+                            <strong>6,80,000+</strong> Reviews • <strong>1,150+</strong> Exams
+                        </p>
+                        <form action="/search" method="get" class="hero-search-box">
+                            <input type="text" name="q"
+                                placeholder="Search Colleges, Courses, Exams, Questions and Articles">
+                            <button type="submit">Search</button>
+                        </form>
+                        <div class="mt-3" style="text-align: center;">
+                            <a href="/institutions" class="text-white text-decoration-none" style="font-size: 14px;">
+                                CGC University, Mohali (view details)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3 - Engineering (Unsplash) -->
+            <div class="carousel-item">
+                <div class="hero-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1920&h=600&fit=crop&q=80'); background-position: center; background-size: cover;">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content container">
+                        <h1 class="hero-title">Engineering Excellence Awaits</h1>
+                        <p class="hero-stats mb-4" style="font-size: 16px; color: white; font-weight: 500;">Top
+                            Engineering Colleges • JEE Main & Advanced • B.Tech Programs</p>
+                        <form action="/search" method="get" class="hero-search-box">
+                            <input type="text" name="q" placeholder="Search Engineering Colleges and Exams">
+                            <button type="submit">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Featured Section with Vertical Label (Shiksha Exact Style) -->
+    <div class="featured-section-wrapper"
+        th:if="${featuredInstitutions != null and !featuredInstitutions.isEmpty() and featuredInstitutions[0] != null and featuredInstitutions[0].name != null and featuredInstitutions[0].name != ''}">
+        <div class="featured-vertical-label">Featured</div>
+        <div class="featured-college-banner-wrapper">
+            <div class="container">
+                <div class="featured-college-banner">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <div class="featured-college-logo" th:if="${featuredInstitutions[0] != null}">
+                                <img th:src="${featuredInstitutions[0].logoUrl != null and featuredInstitutions[0].logoUrl != '' ? featuredInstitutions[0].logoUrl : 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=150&h=80&fit=crop'}"
+                                    th:alt="${featuredInstitutions[0].name}"
+                                    style="max-width: 150px; height: auto; display: block; border-radius: 8px;">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="featured-college-name" th:if="${featuredInstitutions[0] != null}"
+                                th:text="${featuredInstitutions[0].name}">College Name</h3>
+                            <p class="featured-college-location" th:if="${featuredInstitutions[0] != null}"
+                                th:text="${featuredInstitutions[0].location}">Location</p>
+                            <a th:if="${featuredInstitutions[0] != null}"
+                                th:href="@{/institutions/{id}(id=${featuredInstitutions[0].id})}"
+                                class="featured-college-link">
+                                (view details)
+                            </a>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <a th:if="${featuredInstitutions[0] != null}"
+                                th:href="@{/institutions/{id}(id=${featuredInstitutions[0].id})}"
+                                class="btn btn-primary btn-learn-more-featured">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Tabs Section (Shiksha Style) -->
+    <div class="category-tabs-shiksha">
+        <div class="container">
+            <div class="category-tabs-nav">
+                <a href="/exams?category=mba" class="category-tab active" data-category="mba">MBA</a>
+                <a href="/exams?category=engineering" class="category-tab" data-category="btech">B.TECH</a>
+                <a href="/exams?category=medical" class="category-tab" data-category="medical">MEDICAL</a>
+                <a href="/exams?category=design" class="category-tab" data-category="design">DESIGN</a>
+                <a href="/courses" class="category-tab" data-category="more">MORE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Content Section (Dynamic based on selected tab) -->
+    <div class="container mt-5 mb-5">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="category-resources">
+                    <!-- Nursery Resources (Hidden by default, shown when Nursery tab is active) -->
+                    <div id="nursery-resources" class="category-content" style="display: none;">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <a href="/institutions?type=NURSERY_SCHOOL" class="resource-card">
+                                    <strong><i class="bi bi-building me-2"></i>FIND NURSERY SCHOOLS</strong>
+                                    <p>Looking for the perfect nursery school for your child?</p>
+                                    <p class="small text-muted">Find nursery schools based on location, curriculum,
+                                        fees, and facilities</p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/institutions?type=NURSERY_SCHOOL" class="resource-card">
+                                    <strong><i class="bi bi-star-fill me-2"></i>TOP NURSERY SCHOOLS</strong>
+                                    <p>Discover the best-rated nursery schools in your area</p>
+                                    <p class="small text-muted">Browse top-rated pre-schools with verified reviews and
+                                        ratings</p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/courses?category=NURSERY" class="resource-card">
+                                    <strong><i class="bi bi-book me-2"></i>NURSERY CURRICULUM</strong>
+                                    <p>Learn about different nursery curricula</p>
+                                    <p class="small text-muted">Montessori, Playway, Waldorf, and more curriculum
+                                        options</p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/qa-forum?category=NURSERY" class="resource-card">
+                                    <strong><i class="bi bi-question-circle me-2"></i>ASK NURSERY QUESTIONS</strong>
+                                    <p>Have questions about nursery admissions?</p>
+                                    <p class="small text-muted">Get answers from parents and education experts</p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/institutions?type=NURSERY_SCHOOL" class="resource-card">
+                                    <strong><i class="bi bi-compass me-2"></i>NURSERY BY LOCATION</strong>
+                                    <p>Find nursery schools near you</p>
+                                    <p class="small text-muted">Search by city, area, or locality to find nearby options
+                                    </p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- MBA Resources (Default/Active) -->
+                    <div id="mba-resources" class="category-content">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <a href="/exams?category=mba" class="resource-card">
+                                    <strong><i class="bi bi-file-earmark-text me-2"></i>MBA EXAMS</strong>
+                                    <p>50+ MBA exams. Do you know enough about them?</p>
+                                    <p class="small text-muted">Know important dates, preparation tips, syllabus and
+                                        more</p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/rankings" class="resource-card">
+                                    <strong><i class="bi bi-trophy me-2"></i>MBA RANKINGS</strong>
+                                    <p>Curious to know the top MBA colleges?</p>
+                                    <p class="small text-muted">Check out latest college rankings from trusted sources
+                                    </p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/college-predictor" class="resource-card">
+                                    <strong><i class="bi bi-graph-up-arrow me-2"></i>IIM & Non IIM CALL
+                                        PREDICTOR</strong>
+                                    <p>IIMs consider a lot more than just the CAT score</p>
+                                    <p class="small text-muted">Find your eligibility and chances of getting an IIM call
+                                    </p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/institutions?type=COLLEGE" class="resource-card">
+                                    <strong><i class="bi bi-building me-2"></i>FIND MBA COLLEGES</strong>
+                                    <p>Want to find the right MBA college for you?</p>
+                                    <p class="small text-muted">Find colleges based on their location, fees,
+                                        specialization and more</p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/qa-forum" class="resource-card">
+                                    <strong><i class="bi bi-people me-2"></i>ASK CURRENT MBA STUDENT</strong>
+                                    <p>Have college specific questions?</p>
+                                    <p class="small text-muted">Get answers from current students of more than 400
+                                        colleges</p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/alumni-salary" class="resource-card">
+                                    <strong><i class="bi bi-cash-stack me-2"></i>ALUMNI SALARY DATA</strong>
+                                    <p>Wondering about your career journey post-MBA?</p>
+                                    <p class="small text-muted">Check out company, role and salary data of MBA college
+                                        alumni</p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="/compare-colleges" class="resource-card">
+                                    <strong><i class="bi bi-arrow-left-right me-2"></i>COMPARE COLLEGES</strong>
+                                    <p>You always have options. Did you choose the right one?</p>
+                                    <p class="small text-muted">Compare colleges based on salary, rank, fees,
+                                        infrastructure and more</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <!-- Latest News & Articles -->
+                <div id="news-section" th:if="${latestArticles != null and !latestArticles.isEmpty()}" class="bg-white p-4 rounded"
+                    style="box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h3 class="section-title mb-0" style="font-size: 20px;">
+                            <span id="news-title">Latest News & Articles</span>
+                        </h3>
+                        <a href="/news" id="news-view-all" class="text-decoration-none small"
+                            style="color: var(--shiksha-orange); font-weight: 600;">
+                            View All <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div id="news-loading" class="text-center py-3" style="display: none;">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="small text-muted mt-2">Loading news...</p>
+                    </div>
+                    <div id="article-list" class="article-list">
+                        <div class="article-item mb-3 pb-3 border-bottom"
+                            th:each="article, iterStat : ${latestArticles}" th:if="${iterStat.index < 4}">
+                            <div class="d-flex gap-3">
+                                <div class="article-thumb"
+                                    th:style="'background-image: url(' + (${article.imageUrl != null and article.imageUrl != '' ? article.imageUrl : 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=80&h=80&fit=crop'}) + '); min-width: 80px; height: 80px; border-radius: 8px; background-size: cover; background-position: center;'">
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <span class="badge bg-danger" th:if="${article.isLive}"
+                                            style="font-size: 9px;">LIVE</span>
+                                        <span class="article-category small text-muted"
+                                            th:text="${article.category}">Category</span>
+                                    </div>
+                                    <h6 class="article-title-small mb-1" style="font-size: 14px; line-height: 1.4;">
+                                        <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}"
+                                            style="color: var(--shiksha-dark); text-decoration: none; font-weight: 600;">
+                                            Article Title
+                                        </a>
+                                    </h6>
+                                    <div class="small text-muted">
+                                        <span th:text="${article.author}">Author</span> •
+                                        <span
+                                            th:text="${#temporals.format(article.publishedDate, 'dd MMM yyyy')}">Date</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="no-news" class="text-center py-4" style="display: none;">
+                        <p class="text-muted small">No news available for this category.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Exams This Month -->
+    <div class="container mt-5 mb-5">
+        <div class="section-header">
+            <h2 class="section-title">Top Exams this month</h2>
+        </div>
+        <div class="exam-list-grid">
+            <a th:each="exam, iterStat : ${upcomingExams}" th:if="${iterStat.index < 30}"
+                th:href="@{/exams/{id}(id=${exam.id})}" class="exam-link-item">
+                <span th:text="${exam.name}">Exam Name</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- College Predictor Section -->
+    <div class="container mt-5 mb-5">
+        <div class="section-header">
+            <h2 class="section-title">Predict Colleges based on exams you have taken</h2>
+        </div>
+        <div class="predictor-carousel-wrapper">
+            <div class="predictor-cards-container">
+                <a href="/college-predictor?type=medical" class="predictor-card">
+                    <div class="predictor-icon">🏥</div>
+                    <div>
+                        <strong>Medical</strong>
+                        <div class="small text-muted">86 Exams</div>
+                    </div>
+                </a>
+                <a href="/college-predictor?type=engineering" class="predictor-card">
+                    <div class="predictor-icon">⚙️</div>
+                    <div>
+                        <strong>B. Tech.</strong>
+                        <div class="small text-muted">40 Exams</div>
+                    </div>
+                </a>
+                <a href="/college-predictor?type=mba" class="predictor-card">
+                    <div class="predictor-icon">💼</div>
+                    <div>
+                        <strong>MBA</strong>
+                        <div class="small text-muted">32 Exams</div>
+                    </div>
+                </a>
+                <a href="/college-predictor?type=design" class="predictor-card">
+                    <div class="predictor-icon">🎨</div>
+                    <div>
+                        <strong>Design</strong>
+                        <div class="small text-muted">10 Exams</div>
+                    </div>
+                </a>
+                <a href="/college-predictor?type=law" class="predictor-card">
+                    <div class="predictor-icon">⚖️</div>
+                    <div>
+                        <strong>Law</strong>
+                        <div class="small text-muted">29 Exams</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trending Courses -->
+    <div class="container mt-5 mb-5">
+        <div class="section-header">
+            <h2 class="section-title">Trending Courses</h2>
+        </div>
+        <div class="trending-list">
+            <a href="/courses?category=nursery" class="trending-item">Nursery Teacher Training (NTT)</a>
+            <a href="/courses?category=early-childhood" class="trending-item">Early Childhood Care & Education
+                (ECCE)</a>
+            <a href="/courses?category=science" class="trending-item">After 12th - Science</a>
+            <a href="/courses?category=arts" class="trending-item">After 12th - Arts</a>
+            <a href="/courses?category=commerce" class="trending-item">After 12th - Commerce</a>
+            <a href="/courses?category=mba" class="trending-item">MBA (Masters of Business Administration)</a>
+            <a href="/courses?category=engineering" class="trending-item">B Tech (Bachelor of Technology)</a>
+            <a href="/courses?category=medical" class="trending-item">MBBS</a>
+            <a href="/courses?category=law" class="trending-item">LL.B.</a>
+            <a href="/courses?category=nursing" class="trending-item">B.Sc Nursing</a>
+        </div>
+    </div>
+
+    <!-- Top Boards in India -->
+    <div class="container mt-5 mb-5">
+        <div class="section-header">
+            <h2 class="section-title">Top Boards in India</h2>
+        </div>
+        <div class="trending-list">
+            <a href="/boards/maharashtra-hsc" class="trending-item">Maharashtra HSC</a>
+            <a href="/boards/maharashtra-ssc" class="trending-item">Maharashtra SSC</a>
+            <a href="/boards/karnataka-2nd-puc" class="trending-item">Karnataka 2nd PUC</a>
+            <a href="/boards/gseb-hsc" class="trending-item">GSEB HSC</a>
+            <a href="/boards/up-12th" class="trending-item">UP 12th</a>
+            <a href="/boards/cbse-12th" class="trending-item">CBSE 12th</a>
+            <a href="/boards/odisha-chse" class="trending-item">Odisha CHSE</a>
+            <a href="/boards/karnataka-sslc" class="trending-item">Karnataka SSLC</a>
+            <a href="/boards/mpbse-12th" class="trending-item">MPBSE 12th</a>
+            <a href="/boards/gseb-ssc" class="trending-item">GSEB SSC</a>
+        </div>
+    </div>
+
+    <!-- Trending Colleges -->
+    <div class="container mt-5 mb-5">
+        <div class="section-header">
+            <h2 class="section-title">Trending Colleges & Universities</h2>
+        </div>
+        <div class="trending-list">
+            <a th:each="inst, iterStat : ${institutions}" th:if="${iterStat.index < 30}"
+                th:href="@{/institutions/{id}(id=${inst.id})}" class="trending-item" th:text="${inst.name}">College
+                Name</a>
+        </div>
+    </div>
+
+    <!-- Featured Articles Section -->
+    <div class="container mt-5 mb-5">
+        <div class="section-header">
+            <h2 class="section-title">Featured Articles</h2>
+            <a href="/articles" class="text-decoration-none" style="color: var(--shiksha-orange); font-weight: 600;">
+                View All Articles <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+        <div class="row g-4 mt-2" th:if="${latestArticles != null and !latestArticles.isEmpty()}">
+            <div class="col-md-4" th:each="article, iterStat : ${latestArticles}" th:if="${iterStat.index < 3}">
+                <div class="article-card">
+                    <div class="article-image"
+                        th:style="'background-image: url(' + (${article.imageUrl != null and article.imageUrl != '' ? article.imageUrl : 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=200&fit=crop'}) + ')'">
+                    </div>
+                    <div class="article-content">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge bg-danger" th:if="${article.isLive}" style="font-size: 9px;">LIVE</span>
+                            <span class="article-category" th:text="${article.category}">Category</span>
+                        </div>
+                        <h5 class="article-title">
+                            <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article
+                                Title</a>
+                        </h5>
+                        <p class="article-summary" th:text="${#strings.abbreviate(article.content, 120)}">Article
+                            summary...</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="small text-muted">
+                                <span th:text="${article.author}">Author</span> •
+                                <span th:text="${#temporals.format(article.publishedDate, 'dd MMM yyyy')}">Date</span>
+                            </div>
+                            <span class="badge bg-light text-dark small">0 Shares</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ask Question Widget -->
+    <div class="ask-question-widget bg-white py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="mb-0" style="color: var(--shiksha-dark); font-weight: 600;">
+                        Get our experts to answer your questions within 24 Hrs
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="/qa-forum/ask" class="btn btn-primary"
+                        style="background: var(--shiksha-orange); border: none;">
+                        <i class="bi bi-pencil-square me-2"></i>Ask Question
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row mb-4">
+                <!-- MBA Column -->
+                <div class="col-md-2 col-6 mb-4">
+                    <h5>MBA</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/mba-masters-of-business-administration-chp">MBA</a></li>
+                        <li><a href="/mba/ranking/top-mba-colleges-in-india">Top MBA Colleges</a></li>
+                        <li><a href="/mba/colleges/mba-colleges-india">MBA Colleges</a></li>
+                        <li><a href="/mba/exams-pc-101">MBA Exams</a></li>
+                        <li><a href="/mba/cat-exam">CAT</a></li>
+                        <li><a href="/mba/mat-exam">MAT</a></li>
+                        <li><a href="/online-mba-chp">Online MBA</a></li>
+                        <li><a href="/mba/college-predictor">MBA College Predictors</a></li>
+                    </ul>
+                </div>
+                <!-- Engineering Column -->
+                <div class="col-md-2 col-6 mb-4">
+                    <h5>Engineering</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/engineering-chp">Engineering</a></li>
+                        <li><a href="/b-tech/ranking/top-engineering-colleges-in-india">Top Engineering Colleges</a>
+                        </li>
+                        <li><a href="/engineering/colleges/colleges-india">Engineering Colleges</a></li>
+                        <li><a href="/engineering/exams-st-2">Engineering Exams</a></li>
+                        <li><a href="/engineering/jee-main-exam">JEE Main</a></li>
+                        <li><a href="/engineering/jee-advanced-exam">JEE Advanced</a></li>
+                        <li><a href="/engineering/college-predictor">Engineering College Predictors</a></li>
+                    </ul>
+                </div>
+                <!-- Medicine Column -->
+                <div class="col-md-2 col-6 mb-4">
+                    <h5>Medicine</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/medicine-health-sciences/neet-exam">NEET UG</a></li>
+                        <li><a href="/medicine-health-sciences/neet-pg-exam">NEET PG</a></li>
+                        <li><a href="/medicine-health-sciences/ranking/top-medical-colleges-in-india">Top Medical
+                                Colleges</a></li>
+                        <li><a href="/medicine-health-sciences/colleges/colleges-india">Medical Colleges</a></li>
+                        <li><a href="/medicine-health-sciences/exams-st-18">Medical Exams</a></li>
+                    </ul>
+                </div>
+                <!-- Other Courses Column -->
+                <div class="col-md-2 col-6 mb-4">
+                    <h5>Other Courses</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/b-com-chp">B.Com</a></li>
+                        <li><a href="/b-sc-chp">B.Sc</a></li>
+                        <li><a href="/bba-bachelor-of-business-administration-chp">BBA</a></li>
+                        <li><a href="/accounting-commerce/chartered-accountancy-chp">CA</a></li>
+                        <li><a href="/law-chp">Law</a></li>
+                        <li><a href="/mbbs-chp">MBBS</a></li>
+                    </ul>
+                </div>
+                <!-- Resources Column -->
+                <div class="col-md-2 col-6 mb-4">
+                    <h5>Resources</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/careers">Careers after 12th</a></li>
+                        <li><a href="/courses-after-12th">Courses After 12th</a></li>
+                        <li><a href="/qa-forum/questions">Ask a Question</a></li>
+                        <li><a href="/college-review-rating-form">Write a college review</a></li>
+                        <li><a href="/articles-all">Articles</a></li>
+                        <li><a href="/resources/college-comparison">Compare Colleges</a></li>
+                    </ul>
+                </div>
+                <!-- Study Abroad Column -->
+                <div class="col-md-2 col-6 mb-4">
+                    <h5>Study Abroad</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/study-abroad">Study Abroad Home</a></li>
+                        <li><a href="/study-abroad/exams/gre">GRE</a></li>
+                        <li><a href="/study-abroad/exams/gmat">GMAT</a></li>
+                        <li><a href="/study-abroad/exams/sat">SAT</a></li>
+                        <li><a href="/study-abroad/exams/ielts">IELTS</a></li>
+                        <li><a href="/study-abroad/exams/toefl">TOEFL</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row border-top pt-4">
+                <div class="col-md-6">
+                    <h5 class="mb-3">About Vidyaloka</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="/terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="mb-3">Follow Us</h5>
+                    <div class="d-flex gap-3 mb-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-youtube fs-5"></i></a>
+                    </div>
+                    <p class="small mb-0">Get in Touch: <a href="tel:+918826978461" class="text-white">+91
+                            8826978461</a></p>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-3 border-top">
+                <p class="small mb-0">&copy; 2024 Vidyaloka. All rights reserved. | Trade Marks belong to the respective
+                    owners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Widget (Shiksha Style) -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-bubble">
+            <button class="btn-close-chat" onclick="closeChat()"
+                style="position: absolute; top: 5px; right: 5px; background: none; border: none; color: white; font-size: 18px; cursor: pointer; padding: 0; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; line-height: 1;">×</button>
+            <i class="bi bi-lightning-charge-fill"></i>
+            <div style="flex: 1;">
+                <div style="font-size: 13px; margin-bottom: 5px;">Get Instant Answer to your queries</div>
+                <button class="btn btn-sm btn-light" onclick="openChat()">Ask Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        function handleMainSearch() {
+            const query = document.getElementById('mainSearch').value;
+            if (query.trim()) {
+                window.location.href = '/search?q=' + encodeURIComponent(query);
+            }
+        }
+
+        document.getElementById('mainSearch').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                handleMainSearch();
+            }
+        });
+
+        function openChat() {
+            window.location.href = '/qa-forum/ask';
+        }
+
+        function closeChat() {
+            document.getElementById('chatWidget').style.display = 'none';
+        }
+
+        // Function to load news by field
+        function loadNewsByField(field) {
+            const newsSection = document.getElementById('news-section');
+            const articleList = document.getElementById('article-list');
+            const newsLoading = document.getElementById('news-loading');
+            const noNews = document.getElementById('no-news');
+            const newsTitle = document.getElementById('news-title');
+            const newsViewAll = document.getElementById('news-view-all');
+
+            if (!newsSection) return;
+
+            // Show loading
+            articleList.style.display = 'none';
+            noNews.style.display = 'none';
+            newsLoading.style.display = 'block';
+
+            // Map category to field name
+            const fieldMap = {
+                'mba': 'MBA',
+                'btech': 'B.TECH',
+                'engineering': 'B.TECH',
+                'medical': 'MEDICAL',
+                'design': 'DESIGN'
+            };
+
+            const fieldName = fieldMap[field] || 'MBA';
+
+            // Update title
+            if (fieldName !== 'MBA') {
+                newsTitle.textContent = fieldName + ' News';
+                newsViewAll.href = '/news?field=' + fieldName;
+            } else {
+                newsTitle.textContent = 'Latest News & Articles';
+                newsViewAll.href = '/news';
+            }
+
+            // Fetch news from API
+            fetch('/news/api?field=' + fieldName)
+                .then(response => response.json())
+                .then(articles => {
+                    newsLoading.style.display = 'none';
+
+                    if (articles && articles.length > 0) {
+                        // Limit to 4 articles
+                        const displayArticles = articles.slice(0, 4);
+                        
+                        // Clear existing articles
+                        articleList.innerHTML = '';
+
+                        // Render articles
+                        displayArticles.forEach(article => {
+                            const articleItem = document.createElement('div');
+                            articleItem.className = 'article-item mb-3 pb-3 border-bottom';
+
+                            const imageUrl = article.imageUrl || 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=80&h=80&fit=crop';
+                            const publishedDate = article.publishedDate ? new Date(article.publishedDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+
+                            articleItem.innerHTML = `
+                                <div class="d-flex gap-3">
+                                    <div class="article-thumb" style="background-image: url('${imageUrl}'); min-width: 80px; height: 80px; border-radius: 8px; background-size: cover; background-position: center;"></div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            ${article.isLive ? '<span class="badge bg-danger" style="font-size: 9px; padding: 2px 6px;">LIVE</span>' : ''}
+                                            <span class="article-category small text-muted">${article.category || ''}</span>
+                                        </div>
+                                        <h6 class="article-title-small mb-1" style="font-size: 14px; line-height: 1.4;">
+                                            <a href="/articles/${article.id}" style="color: var(--shiksha-dark); text-decoration: none; font-weight: 600;">${article.title || 'Article Title'}</a>
+                                        </h6>
+                                        <div class="small text-muted">
+                                            ${article.author || 'Author'} • ${publishedDate}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+
+                            articleList.appendChild(articleItem);
+                        });
+
+                        articleList.style.display = 'block';
+                        noNews.style.display = 'none';
+                    } else {
+                        articleList.style.display = 'none';
+                        noNews.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading news:', error);
+                    newsLoading.style.display = 'none';
+                    articleList.style.display = 'block'; // Show original articles on error
+                    noNews.style.display = 'none';
+                });
+        }
+
+        // Category Tab Switching
+        document.addEventListener('DOMContentLoaded', function () {
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const categoryContents = document.querySelectorAll('.category-content');
+
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+
+                    // Hide all category contents
+                    categoryContents.forEach(content => {
+                        content.style.display = 'none';
+                    });
+
+                    // Show relevant content based on clicked tab
+                    const category = this.getAttribute('data-category');
+                    if (category === 'nursery') {
+                        document.getElementById('nursery-resources').style.display = 'block';
+                        loadNewsByField('mba'); // Default to MBA news for nursery
+                    } else if (category === 'mba') {
+                        document.getElementById('mba-resources').style.display = 'block';
+                        loadNewsByField('mba');
+                    } else if (category === 'btech' || category === 'engineering') {
+                        // Show B.TECH resources if exists, otherwise show MBA
+                        const btechResources = document.getElementById('btech-resources');
+                        if (btechResources) {
+                            btechResources.style.display = 'block';
+                        } else {
+                            document.getElementById('mba-resources').style.display = 'block';
+                        }
+                        loadNewsByField('btech');
+                    } else if (category === 'medical') {
+                        // Show Medical resources if exists, otherwise show MBA
+                        const medicalResources = document.getElementById('medical-resources');
+                        if (medicalResources) {
+                            medicalResources.style.display = 'block';
+                        } else {
+                            document.getElementById('mba-resources').style.display = 'block';
+                        }
+                        loadNewsByField('medical');
+                    } else if (category === 'design') {
+                        // Show Design resources if exists, otherwise show MBA
+                        const designResources = document.getElementById('design-resources');
+                        if (designResources) {
+                            designResources.style.display = 'block';
+                        } else {
+                            document.getElementById('mba-resources').style.display = 'block';
+                        }
+                        loadNewsByField('design');
+                    } else {
+                        // Default to MBA resources
+                        document.getElementById('mba-resources').style.display = 'block';
+                        loadNewsByField('mba');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Popup Container -->
+    <div id="popup-container"></div>
+    <div id="report-msg"></div>
+    <div id="signUpForm"></div>
+    <input type="hidden" id="shiksha_auth_token" name="shiksha_auth_token" value="">
+
+    <!-- Facebook Pixel Code -->
+    <!-- End Facebook Pixel Code -->
+
+    <script type="text/partytown-x"></script>
+    <noscript></noscript>
+    <script id="_LOADABLE_REQUIRED_CHUNKS_" type="application/json" crossorigin="anonymous"></script>
+    <script id="_LOADABLE_REQUIRED_CHUNKS_ext" type="application/json" crossorigin="anonymous"></script>
+
+    <!-- External JavaScript Chunks -->
+    <script async data-chunk="desktop" src="https://js.shiksha.ws/pwa/public/js/84557-shiksha-main-b26f87e….js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop" src="https://js.shiksha.ws/pwa/public/js/58300-shiksha-main-a233990….js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop" src="https://js.shiksha.ws/pwa/public/js/desktop-shiksha-main-0b42eca....js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop_header" src="https://js.shiksha.ws/pwa/public/js/118.ed8cd91....js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop_header" src="https://js.shiksha.ws/pwa/public/js/51876.94a13b2...js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop_header" src="https://js.shiksha.ws/pwa/public/js/desktop header.400d0a0....js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="HomepageWrapper" src="https://js.shiksha.ws/pwa/public/js/HomepageWrapper.a3730b3....js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="HomePageDesktop" src="https://js.shiksha.ws/pwa/public/js/Slider.fa39d90...js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="HomePageDesktop" src="https://js.shiksha.ws/pwa/public/js/39329.cfea1c6...js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="HomePageDesktop"
+        src="https://js.shiksha.ws/pwa/public/js/DesktopSearchWrapper.379910c...js" crossorigin="anonymous"></script>
+    <script async data-chunk="HomePageDesktop" src="https://js.shiksha.ws/pwa/public/js/69826.e723b1a….js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="HomePageDesktop" src="https://js.shiksha.ws/pwa/public/js/HomePageDesktop.c4b613c...js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop_footer" src="https://js.shiksha.ws/pwa/public/js/89734.c4a195b....js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop_footer"
+        src="https://js.shiksha.ws/pwa/public/js/common-components-CollegeRecoWidget-DFPRecoWidgetWrapper.8a1972f...js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop_footer" src="https://js.shiksha.ws/pwa/public/js/68707.86a0fbf...js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="desktop_footer" src="https://js.shiksha.ws/pwa/public/js/desktop footer.71520d3....js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="ShikshaCommonFooter" src="https://js.shiksha.ws/pwa/public/js/874.e7199cc....js"
+        crossorigin="anonymous"></script>
+    <script async data-chunk="ShikshaCommonFooter"
+        src="https://js.shiksha.ws/pwa/public/js/ShikshaCommonFooter.fb6d6b3….js" crossorigin="anonymous"></script>
+
+    <script></script>
+    <script type="text/partytown-x"></script>
+    <div id="give-freely-root-ejkiikneibegknkgimmihdpcbcedgmpo" class="give-freely-root"
+        data-extension-id="ejkiikneibegknkgimmihdpcbcedgmpo" data-extension-name="Volume Booster"
+        style="display: block;"></div>
+    <iframe aria-hidden="true" src="/~partytown/partytown-sandbox-sw.html?1765210399301"
+        style="display: block; width: 0px; height: 0px; border: 0px; visibility: hidden;"></iframe>
+    <iframe name="google_ads_top_frame" id="google_ads_top_frame"
+        style="display: none; position: fixed; left: -999px; top: -999px; width: 0px; height: 0px;"></iframe>
+    <iframe src="https://www.google.com/recaptcha/api2/aframe" width="0" height="0" style="display: none;"></iframe>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <iframe id="ssIFrame_google" sandbox="allow-scripts allow-same-origin allow-storage-access-by-user-activation"
+        allow="identity-credentials-get" aria-hidden="true" frame-border="0"
+        src="https://accounts.google.com/o/oauth2/iframe#origin=https%3A%2F%2Fwww.shiksha.com&rpcToken=741118263.0932865&supportBlocked3PCookies=1"
+        style="position: absolute; width: 1px; height: 1px; inset: -9999px; display: none;"></iframe>
+
+</body>
+
+</html>

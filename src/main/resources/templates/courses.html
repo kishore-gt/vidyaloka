@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Courses in India - Engineering, MBA, Medical | Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <!-- Header (Matching Shiksha.com) -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <!-- Breadcrumb -->
+    <div class="bg-light py-3 border-bottom">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb m-0 small">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Courses</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-md-3">
+                <div class="sidebar-filters">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="filter-heading m-0">Filters</h5>
+                        <a href="/courses" class="small text-danger text-decoration-none">Reset</a>
+                    </div>
+
+                    <form action="/courses" method="get">
+                        <div class="filter-sect">
+                            <div class="filter-sect-title">Stream</div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="category" value="Engineering"
+                                    id="cat1">
+                                <label class="form-check-label small" for="cat1">Engineering</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="category" value="Management"
+                                    id="cat2">
+                                <label class="form-check-label small" for="cat2">Management (MBA)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="category" value="Medical"
+                                    id="cat3">
+                                <label class="form-check-label small" for="cat3">Medical</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="category" value="Design"
+                                    id="cat4">
+                                <label class="form-check-label small" for="cat4">Design</label>
+                            </div>
+                        </div>
+
+                        <div class="filter-sect">
+                            <div class="filter-sect-title">Course Level</div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="level" value="UG" id="lvl1">
+                                <label class="form-check-label small" for="lvl1">Undergraduate (UG)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="level" value="PG" id="lvl2">
+                                <label class="form-check-label small" for="lvl2">Postgraduate (PG)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="level" value="Diploma" id="lvl3">
+                                <label class="form-check-label small" for="lvl3">Diploma</label>
+                            </div>
+                        </div>
+
+                        <div class="filter-sect">
+                            <div class="filter-sect-title">Mode</div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="mode" value="Full Time"
+                                    id="mode1">
+                                <label class="form-check-label small" for="mode1">Full Time</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="mode" value="Part Time"
+                                    id="mode2">
+                                <label class="form-check-label small" for="mode2">Part Time</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-search-action btn-sm w-100 mt-2">Apply Filters</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Course List -->
+            <div class="col-md-9">
+                <h1 class="h4 fw-bold mb-4">Top Courses in India <span class="text-muted fs-6 fw-normal"
+                        th:text="'(' + ${courses.size()} + ' courses)'">(0 courses)</span></h1>
+
+                <!-- Success/Error Messages -->
+                <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i><span th:text="${success}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-circle me-2"></i><span th:text="${error}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <div th:if="${courses.empty}" class="alert alert-info">
+                    No courses found matching your criteria. Try adjusting the filters.
+                </div>
+
+                <!-- Course Card -->
+                <div class="list-item-card" th:each="course : ${courses}">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div style="flex: 1;">
+                            <a th:href="@{/courses/{id}(id=${course.id})}" class="list-item-title"
+                                th:text="${course.name}">Course Name</a>
+                            <div class="list-item-meta">
+                                <span><i class="bi bi-mortarboard me-1"></i> <span
+                                        th:text="${course.degree}">Degree</span></span>
+                                <span><i class="bi bi-building me-1"></i> Offered by <strong class="text-dark">Top
+                                        Colleges</strong></span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm rounded-circle"
+                            style="width: 32px; height: 32px; padding: 0;"><i class="bi bi-heart"></i></button>
+                    </div>
+
+                    <div class="list-item-stats">
+                        <div class="stat-box">
+                            <span>Duration</span>
+                            <strong th:text="${course.duration}">4 Years</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span>Total Fees</span>
+                            <strong th:text="${course.fees}">₹ 4-6 Lakhs</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span>Eligibility</span>
+                            <strong th:text="${course.eligibility}">10+2 with 50%</strong>
+                        </div>
+                    </div>
+
+                    <p class="search-result-desc text-truncate-2 mb-3"
+                        th:text="${course.description != null ? course.description : 'Course description...'}">
+                        Description...</p>
+
+                    <div class="list-item-actions">
+                        <div class="d-flex gap-3">
+                            <a th:href="@{/courses/{id}(id=${course.id})}" class="btn-search-action">View Details</a>
+                            <button class="btn btn-outline-secondary btn-sm fw-bold px-3">Brochure</button>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <label class="small text-muted mb-0 d-flex align-items-center cursor-pointer">
+                                <input type="checkbox" class="me-2"> Add to Compare
+                            </label>
+                            <div sec:authorize="hasRole('ADMIN')" class="admin-actions d-flex gap-1">
+                                <a th:href="@{/courses/{id}(id=${course.id})}" class="btn btn-sm btn-light border"
+                                    title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form th:action="@{/admin/courses/{id}/delete(id=${course.id})}" method="post"
+                                    style="display: inline;">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                    <button type="submit" class="btn btn-sm btn-light border text-danger"
+                                        onclick="return confirm('Delete this course?');">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Vidyaloka</h5>
+                    <p class="small">Your trusted partner in education discovery. Find the best colleges, courses, and
+                        exams.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact Us</a>
+                    <a href="/privacy">Privacy Policy</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Explore</h5>
+                    <a href="/institutions">Colleges</a>
+                    <a href="/courses">Courses</a>
+                    <a href="/exams">Exams</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-3 border-top border-secondary">
+                <p class="small mb-0">&copy; 2024 Vidyaloka. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

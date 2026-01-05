@@ -1,0 +1,1718 @@
+/* ============================================
+   VIDYALOKA - SHIKSHA STYLE CSS
+   ============================================ */
+
+:root {
+    --shiksha-orange: #ff6600;
+    /* Confirmed exact match */
+    --shiksha-orange-hover: #e64d00;
+    --shiksha-blue: #00468b;
+    /* Confirmed exact match */
+    --shiksha-blue-hover: #00366b;
+    --shiksha-navbar: #007075;
+    /* Shiksha.com navbar teal/green color */
+    --shiksha-dark: #2d2d2d;
+    /* Confirmed exact match */
+    --shiksha-gray: #555555;
+    --shiksha-light-gray: #757575;
+    --shiksha-bg: #f4f4f4;
+    --shiksha-white: #ffffff;
+    --shiksha-border: #e0e0e0;
+    --shiksha-green: #28a745;
+    --shiksha-red: #dc3545;
+    --shiksha-yellow: #ffb300;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--shiksha-bg);
+    color: var(--shiksha-dark);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ============================================
+   HEADER STYLES (Shiksha-like)
+   ============================================ */
+.shiksha-header {
+    background-color: var(--shiksha-navbar);
+    /* Entire header has teal background */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-top-section {
+    background-color: var(--shiksha-navbar);
+    /* Teal background for top section */
+}
+
+.top-bar {
+    padding: 12px 0;
+    /* Padding for top bar */
+    background-color: transparent;
+    /* Transparent to show teal background */
+}
+
+.logo h2 {
+    color: white !important;
+    /* White logo text on teal background */
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.logo h2 i {
+    color: white !important;
+}
+
+.logo h2 span {
+    color: white !important;
+}
+
+.main-search-bar {
+    display: flex;
+    max-width: 600px;
+    width: 100%;
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-left: 40px;
+    background: #f5f5f5;
+    /* Light gray background for search bar */
+}
+
+.main-search-bar input {
+    border: none;
+    padding: 10px 15px;
+    width: 100%;
+    font-size: 14px;
+    outline: none;
+    background: #f5f5f5;
+    /* Light gray background */
+    color: var(--shiksha-dark);
+}
+
+.main-search-bar input::placeholder {
+    color: #999;
+}
+
+.main-search-bar button {
+    background-color: var(--shiksha-orange);
+    color: white;
+    border: none;
+    padding: 0 25px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.main-search-bar button:hover {
+    background-color: var(--shiksha-orange-hover);
+}
+
+.nav-links {
+    background-color: var(--shiksha-navbar);
+    /* Shiksha.com exact teal/green color #007075 */
+    padding: 0;
+    height: 48px;
+    /* Fixed height for consistency */
+}
+
+.nav-links .container {
+    display: flex;
+    gap: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    height: 100%;
+}
+
+.nav-item {
+    color: rgb(255, 255, 255);
+    /* White text color matching Shiksha.com */
+    font-weight: 600;
+    /* Semi-bold */
+    font-size: 12px;
+    /* Shiksha.com exact font size */
+    text-transform: uppercase;
+    padding: 0 20px;
+    /* Horizontal padding only */
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 3px solid transparent;
+    /* Bottom border for hover */
+    transition: all 0.2s;
+    text-decoration: none;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+.nav-item:hover {
+    color: white;
+    border-bottom-color: var(--shiksha-orange);
+    /* Orange underline on hover */
+    background-color: rgba(0, 0, 0, 0.1);
+    /* Subtle darker background on hover */
+}
+
+.nav-item .badge {
+    background-color: #dc3545 !important;
+    color: white;
+    font-size: 9px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-left: 5px;
+}
+
+.nav-item .badge {
+    font-size: 9px;
+    padding: 2px 5px;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.auth-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-login {
+    color: white !important;
+    /* White text on teal background */
+    font-weight: 600;
+    font-size: 14px;
+    padding: 5px 10px;
+    text-decoration: none;
+}
+
+.btn-login:hover {
+    color: white !important;
+    opacity: 0.8;
+}
+
+.btn-signup {
+    color: white !important;
+    /* White text on teal background */
+    font-weight: 600;
+    font-size: 14px;
+    padding: 5px 10px;
+    text-decoration: none;
+}
+
+.btn-signup:hover {
+    color: white !important;
+    opacity: 0.8;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero-section {
+    position: relative;
+    height: 450px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    /* Flat overlay, less gradient */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.hero-title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    line-height: 1.2;
+}
+
+.hero-stats {
+    font-size: 16px;
+    margin-bottom: 30px;
+    opacity: 1;
+    font-weight: 500;
+}
+
+.hero-stats.list-unstyled {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hero-stats.list-unstyled li {
+    color: white;
+    font-size: 16px;
+    font-weight: 400;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.hero-stats.list-unstyled li strong {
+    font-weight: 700;
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+.hero-search-box {
+    background: #f5f5f5;
+    /* Light gray background matching Shiksha.com */
+    padding: 0;
+    border-radius: 4px;
+    display: flex;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    max-width: 800px;
+    margin: 0 auto;
+    height: 50px;
+    border: 1px solid #d4d4d4;
+}
+
+.hero-search-box input {
+    border: none;
+    flex-grow: 1;
+    padding: 0 20px;
+    outline: none;
+    font-size: 15px;
+    color: var(--shiksha-dark);
+    height: 100%;
+    background: #f5f5f5;
+    /* Light gray background */
+}
+
+.hero-search-box input::placeholder {
+    color: #999;
+}
+
+.hero-search-box button {
+    background-color: var(--shiksha-orange);
+    color: white;
+    border: none;
+    padding: 0 40px;
+    border-radius: 0 4px 4px 0;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    height: 100%;
+}
+
+.hero-search-box button:hover {
+    background-color: var(--shiksha-orange-hover);
+}
+
+/* ============================================
+   HERO CAROUSEL
+   ============================================ */
+#heroCarousel {
+    margin-bottom: 0;
+    /* Remove bottom margin to connect flush with feature bar if needed */
+}
+
+#heroCarousel .carousel-item {
+    height: 480px;
+    /* Slightly reduced height */
+}
+
+#heroCarousel {
+    margin-bottom: 0;
+}
+
+.hero-slide {
+    position: relative;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* Carousel Controls */
+#heroCarousel .carousel-control-prev,
+#heroCarousel .carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.8;
+    transition: all 0.3s;
+}
+
+#heroCarousel .carousel-control-prev {
+    left: 20px;
+}
+
+#heroCarousel .carousel-control-next {
+    right: 20px;
+}
+
+#heroCarousel .carousel-control-prev:hover,
+#heroCarousel .carousel-control-next:hover {
+    background-color: var(--shiksha-orange);
+    opacity: 1;
+}
+
+#heroCarousel .carousel-indicators {
+    bottom: 20px;
+    margin-bottom: 0;
+}
+
+#heroCarousel .carousel-indicators [type=button] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px solid white;
+    margin: 0 5px;
+    opacity: 1;
+}
+
+#heroCarousel .carousel-indicators [type=button].active {
+    background-color: var(--shiksha-orange);
+    border-color: var(--shiksha-orange);
+}
+
+/* ============================================
+   FEATURED INSTITUTIONS HORIZONTAL SCROLL
+   ============================================ */
+.featured-institutions-wrapper {
+    position: relative;
+    background: #f8f9fa;
+    padding: 30px 0;
+    margin: 20px 0;
+}
+
+.featured-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #6c757d;
+    z-index: 1;
+}
+
+.featured-cards-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 0 20px;
+    scroll-behavior: smooth;
+}
+
+.featured-cards-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.featured-cards-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.featured-cards-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.featured-institution-card {
+    min-width: 280px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.featured-institution-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.featured-card-logo {
+    width: 60px;
+    height: 60px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--shiksha-blue);
+    margin-bottom: 15px;
+}
+
+.featured-card-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    margin-bottom: 5px;
+}
+
+.featured-card-location {
+    font-size: 13px;
+    color: var(--shiksha-light-gray);
+    margin-bottom: 15px;
+}
+
+.featured-card-highlight {
+    font-size: 12px;
+    color: var(--shiksha-gray);
+    line-height: 1.5;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.btn-learn-more {
+    background: var(--shiksha-orange);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+}
+
+.btn-learn-more:hover {
+    background: var(--shiksha-orange-hover);
+    color: white;
+}
+
+/* ============================================
+   FEATURED CARDS
+   ============================================ */
+.featured-section {
+    margin-bottom: 50px;
+}
+
+.featured-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    height: 100%;
+    transition: all 0.3s ease;
+    border: 1px solid var(--shiksha-border);
+}
+
+.featured-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.featured-card-body {
+    padding: 20px;
+}
+
+.featured-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.featured-card-location {
+    font-size: 13px;
+    color: var(--shiksha-light-gray);
+    margin-bottom: 15px;
+}
+
+.featured-card-footer {
+    background-color: #f9f9f9;
+    padding: 12px 20px;
+    font-size: 12px;
+    color: var(--shiksha-gray);
+    border-top: 1px solid var(--shiksha-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ============================================
+   CATEGORY TABS
+   ============================================ */
+.category-tabs {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--shiksha-border);
+    margin-bottom: 40px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.category-tabs .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.category-item {
+    color: var(--shiksha-gray);
+    font-weight: 600;
+    font-size: 14px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.category-item:hover,
+.category-item.active {
+    color: var(--shiksha-orange);
+    border-bottom-color: var(--shiksha-orange);
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    position: relative;
+    padding-left: 15px;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 5px;
+    width: 4px;
+    background-color: var(--shiksha-orange);
+    border-radius: 2px;
+}
+
+.view-all {
+    color: var(--shiksha-blue);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+}
+
+.view-all:hover {
+    color: var(--shiksha-orange);
+}
+
+/* ============================================
+   EXAM CARDS
+   ============================================ */
+.exam-card {
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    height: 100%;
+    cursor: pointer;
+}
+
+.exam-card:hover {
+    border-color: var(--shiksha-orange);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.exam-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    margin-bottom: 8px;
+}
+
+.exam-date {
+    font-size: 13px;
+    color: var(--shiksha-light-gray);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ============================================
+   ARTICLE CARDS
+   ============================================ */
+.article-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid var(--shiksha-border);
+}
+
+.article-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+}
+
+.article-image {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.article-content {
+    padding: 20px;
+}
+
+.article-category {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--shiksha-orange);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.article-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.article-title a {
+    color: var(--shiksha-dark);
+    transition: color 0.2s;
+}
+
+.article-title a:hover {
+    color: var(--shiksha-orange);
+}
+
+.article-summary {
+    font-size: 13px;
+    color: var(--shiksha-light-gray);
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+/* ============================================
+   COLLEGE CARDS
+   ============================================ */
+.college-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--shiksha-border);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.college-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+.college-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.college-body {
+    padding: 20px;
+}
+
+.college-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.college-location {
+    font-size: 13px;
+    color: var(--shiksha-light-gray);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.text-truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.rating-badge {
+    background-color: #fff8e1;
+    color: var(--shiksha-yellow);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    background-color: #1c1c1c;
+    color: #b0b0b0;
+    padding: 60px 0 30px;
+    margin-top: 60px;
+}
+
+footer h5 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+footer a {
+    color: #b0b0b0;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* ============================================
+   CHAT WIDGET (Shiksha Exact Style)
+   ============================================ */
+.chat-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.chat-bubble {
+    background: #0066cc;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    transition: transform 0.2s;
+    font-size: 14px;
+    max-width: 350px;
+    position: relative;
+}
+
+.chat-bubble:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.5);
+}
+
+.chat-bubble .btn-light {
+    background: white;
+    color: #0066cc;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.chat-bubble .btn-light:hover {
+    background: #f0f0f0;
+}
+
+.chat-bubble i {
+    font-size: 18px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+    background-color: var(--shiksha-orange);
+    border-color: var(--shiksha-orange);
+    color: white;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--shiksha-orange-hover);
+    border-color: var(--shiksha-orange-hover);
+}
+
+.btn-outline-primary {
+    border-color: var(--shiksha-blue);
+    color: var(--shiksha-blue);
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--shiksha-blue);
+    border-color: var(--shiksha-blue);
+    color: white;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.bg-success {
+    background-color: var(--shiksha-green) !important;
+}
+
+.bg-info {
+    background-color: var(--shiksha-blue) !important;
+}
+
+.bg-warning {
+    background-color: var(--shiksha-yellow) !important;
+}
+
+.bg-danger {
+    background-color: var(--shiksha-red) !important;
+}
+
+/* ============================================
+   RESOURCE CARDS (Category Content)
+   ============================================ */
+.resource-card {
+    display: block;
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 8px;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--shiksha-dark);
+    transition: all 0.2s;
+    height: 100%;
+}
+
+.resource-card:hover {
+    border-color: var(--shiksha-orange);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: var(--shiksha-dark);
+}
+
+.resource-card strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--shiksha-blue);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.resource-card p {
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ============================================
+   ARTICLE LIST (Sidebar)
+   ============================================ */
+.article-item {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.article-item:last-child {
+    border-bottom: none;
+}
+
+.article-thumb {
+    width: 80px;
+    height: 60px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.article-title-small {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.article-title-small a {
+    color: var(--shiksha-dark);
+    text-decoration: none;
+}
+
+.article-title-small a:hover {
+    color: var(--shiksha-orange);
+}
+
+/* ============================================
+   EXAM LIST GRID
+   ============================================ */
+.exam-list-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.exam-link-item {
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 4px;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: var(--shiksha-dark);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.exam-link-item:hover {
+    border-color: var(--shiksha-orange);
+    color: var(--shiksha-orange);
+    background: #fff8f0;
+}
+
+/* ============================================
+   PREDICTOR CARDS
+   ============================================ */
+.predictor-carousel-wrapper {
+    position: relative;
+}
+
+.predictor-cards-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+}
+
+.predictor-cards-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.predictor-cards-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.predictor-cards-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.predictor-card {
+    min-width: 150px;
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 8px;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--shiksha-dark);
+    text-align: center;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.predictor-card:hover {
+    border-color: var(--shiksha-orange);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+    color: var(--shiksha-dark);
+}
+
+.predictor-icon {
+    font-size: 40px;
+}
+
+.predictor-card strong {
+    font-size: 14px;
+    font-weight: 700;
+    display: block;
+}
+
+/* ============================================
+   TRENDING LISTS
+   ============================================ */
+.trending-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.trending-item {
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 4px;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: var(--shiksha-dark);
+    font-size: 14px;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.trending-item:hover {
+    border-color: var(--shiksha-orange);
+    color: var(--shiksha-orange);
+    background: #fff8f0;
+}
+
+/* ============================================
+   UPDATED CHAT WIDGET
+   ============================================ */
+.chat-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.chat-bubble {
+    background: var(--shiksha-orange);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(255, 102, 0, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    transition: transform 0.2s;
+    font-size: 14px;
+}
+
+.chat-bubble:hover {
+    transform: scale(1.05);
+}
+
+.chat-bubble .btn {
+    padding: 4px 12px;
+    font-size: 12px;
+    border-radius: 20px;
+}
+
+/* ============================================
+   HERO STATS LIST
+   ============================================ */
+.hero-stats li {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.hero-stats li strong {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .main-search-bar {
+        margin-left: 0;
+        margin-top: 15px;
+    }
+
+    .nav-links {
+        overflow-x: auto;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shadow-sm {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-md {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.shadow-lg {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   LOADING ANIMATION
+   ============================================ */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, .3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   DROPDOWN MENU STYLING
+   ============================================ */
+.dropdown-menu {
+    border: 1px solid var(--shiksha-border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    padding: 8px 0;
+}
+
+.dropdown-item {
+    padding: 8px 20px;
+    font-size: 14px;
+    color: var(--shiksha-dark);
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: var(--shiksha-bg);
+    color: var(--shiksha-orange);
+}
+
+/* ============================================
+   SEARCH RESULTS PAGE
+   ============================================ */
+.search-header-section {
+    background-color: #fcfcfc;
+    padding: 30px 0 0 0;
+    border-bottom: 1px solid var(--shiksha-border);
+}
+
+.search-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    margin-bottom: 25px;
+}
+
+.search-tabs {
+    border-bottom: none;
+    gap: 10px;
+}
+
+.search-tabs .nav-link {
+    color: var(--shiksha-gray);
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 20px;
+    transition: all 0.2s;
+    background: none;
+    border-radius: 0;
+}
+
+.search-tabs .nav-link:hover {
+    color: var(--shiksha-navbar);
+    border-bottom-color: rgba(0, 112, 117, 0.3);
+}
+
+.search-tabs .nav-link.active {
+    color: var(--shiksha-navbar);
+    border-bottom-color: var(--shiksha-navbar);
+    background: none;
+}
+
+.search-tabs .badge {
+    font-weight: 400;
+    font-size: 11px;
+    padding: 3px 6px;
+    background-color: #eee !important;
+    color: #666 !important;
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+.search-tabs .nav-link.active .badge {
+    background-color: var(--shiksha-navbar) !important;
+    color: white !important;
+}
+
+.result-list {
+    padding: 25px 0;
+}
+
+.search-result-card {
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+}
+
+.search-result-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-color: #d0d0d0;
+}
+
+.search-result-type {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--shiksha-orange);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.search-result-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--shiksha-blue);
+    display: block;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.search-result-title:hover {
+    color: var(--shiksha-orange);
+    text-decoration: none;
+}
+
+.search-result-meta {
+    font-size: 13px;
+    color: var(--shiksha-light-gray);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-result-desc {
+    font-size: 14px;
+    color: var(--shiksha-gray);
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.search-sidebar-card {
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 8px;
+    padding: 20px;
+    position: sticky;
+    top: 100px;
+}
+
+.search-sidebar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    margin-bottom: 15px;
+}
+
+.btn-search-action {
+    background-color: var(--shiksha-navbar);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.btn-search-action:hover {
+    background-color: #005a5e;
+    color: white;
+}
+
+/* ============================================
+   SIDEBAR FILTERS (General)
+   ============================================ */
+.sidebar-filters {
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 8px;
+    padding: 20px;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.filter-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    margin-bottom: 20px;
+}
+
+.filter-sect {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-sect:last-child {
+    border-bottom: none;
+}
+
+.filter-sect-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--shiksha-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   LIST CARDS (Courses, Exams)
+   ============================================ */
+.list-item-card {
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 24px;
+    transition: all 0.3s ease;
+}
+
+.list-item-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: #d0d0d0;
+}
+
+.list-item-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--shiksha-blue);
+    margin-bottom: 8px;
+    display: block;
+    text-decoration: none;
+}
+
+.list-item-title:hover {
+    color: var(--shiksha-orange);
+}
+
+.list-item-meta {
+    font-size: 13px;
+    color: var(--shiksha-light-gray);
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.list-item-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: #fcfcfc;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #f0f0f0;
+    margin-bottom: 15px;
+}
+
+.stat-box {
+    font-size: 13px;
+}
+
+.stat-box span {
+    display: block;
+    color: var(--shiksha-light-gray);
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+.stat-box strong {
+    color: var(--shiksha-dark);
+    font-weight: 700;
+}
+
+.list-item-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* Comparison Table Styles */
+.comparison-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+.compare-table {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.compare-table th {
+    background: #f8f9fa;
+    color: var(--shiksha-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 20px 15px;
+    border-bottom: 2px solid var(--shiksha-border);
+}
+
+.compare-table td {
+    padding: 15px;
+    border-color: #eee;
+    vertical-align: middle;
+}
+
+.compare-feature-name {
+    background: #fcfcfc;
+    font-weight: 600;
+    color: var(--shiksha-light-gray);
+    width: 200px;
+    text-align: left;
+    border-right: 1px solid #eee;
+}
+
+.compare-inst-card {
+    text-align: center;
+}
+
+.compare-inst-card img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+    padding: 5px;
+    border-radius: 4px;
+    background: white;
+}
+
+.compare-inst-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--shiksha-blue);
+    margin-bottom: 5px;
+    display: block;
+    text-decoration: none;
+    line-height: 1.2;
+}
+
+.compare-inst-name:hover {
+    color: var(--shiksha-orange);
+    text-decoration: underline;
+}
+
+.best-value {
+    background-color: #f0fff4;
+    color: #2f855a;
+    font-weight: 700;
+}
+
+/* Article & News Styles */
+.article-card {
+    background: white;
+    border: 1px solid var(--shiksha-border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.article-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.article-img-box {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.article-body {
+    padding: 20px;
+}
+
+.article-cat {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--shiksha-orange);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.article-title-link {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--shiksha-dark);
+    margin-bottom: 10px;
+    display: block;
+    text-decoration: none;
+    line-height: 1.3;
+}
+
+.article-title-link:hover {
+    color: var(--shiksha-orange);
+}
+
+.article-excerpt {
+    font-size: 14px;
+    color: var(--shiksha-light-gray);
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-clamp: 3;
+}
+
+.article-info {
+    font-size: 12px;
+    color: var(--shiksha-light-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Detail Page Specific */
+.article-detail-header {
+    margin-bottom: 30px;
+}
+
+.article-main-content {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--shiksha-dark);
+}
+
+
+.article-main-content p {
+    margin-bottom: 20px;
+}
+
+/* Solid White Button for Header */
+.btn-white {
+    background-color: white !important;
+    color: var(--shiksha-navbar) !important;
+    border: none;
+    font-weight: 700;
+}
+
+.btn-white:hover {
+    background-color: #f0f0f0 !important;
+    color: var(--shiksha-navbar) !important;
+}

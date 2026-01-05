@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Profile - Institution Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="bg-white shadow-sm mb-4">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center py-3">
+                <h4 class="mb-0">Edit Institution Profile</h4>
+                <a href="/institution/dashboard" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form th:action="@{/institution/profile/edit}" th:object="${institution}" method="post">
+                    <!-- Basic Info -->
+                    <h5 class="mb-3 text-primary">Basic Information</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-12">
+                            <label class="form-label">Institution Name</label>
+                            <input type="text" class="form-control" th:field="*{name}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Location (City, State)</label>
+                            <input type="text" class="form-control" th:field="*{location}" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Established Year</label>
+                            <input type="number" class="form-control" th:field="*{establishedYear}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Type (Select Multiple)</label>
+                            <div class="card p-3" style="max-height: 200px; overflow-y: auto;">
+                                <div class="form-check" th:each="t : ${institutionTypes}">
+                                    <input class="form-check-input" type="checkbox" th:field="*{types}" th:value="${t}">
+                                    <label class="form-check-label"
+                                        th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(t.name(), '_', ' ')))}">
+                                        Type
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Categories (Select Multiple)</label>
+                            <div class="card p-3" style="max-height: 200px; overflow-y: auto;">
+                                <div class="form-check" th:each="c : ${institutionCategories}">
+                                    <input class="form-check-input" type="checkbox" th:field="*{categories}"
+                                        th:value="${c}">
+                                    <label class="form-check-label"
+                                        th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(c.name(), '_', ' ')))}">
+                                        Category
+                                    </label>
+                                </div>
+                            </div>
+                            <small class="text-muted">Determines listing in MBA, Engineering, etc.</small>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <h5 class="mb-3 text-primary">Contact Details</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Person</label>
+                            <input type="text" class="form-control" th:field="*{contactPerson}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Mobile Number</label>
+                            <input type="text" class="form-control" th:field="*{mobileNumber}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Website URL</label>
+                            <input type="url" class="form-control" th:field="*{website}"
+                                placeholder="https://example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Brochure URL</label>
+                            <input type="url" class="form-control" th:field="*{brochureUrl}"
+                                placeholder="https://example.com/brochure.pdf">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">College Image URL</label>
+                            <input type="url" class="form-control" th:field="*{imageUrl}"
+                                placeholder="https://example.com/image.jpg">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Logo URL</label>
+                            <input type="url" class="form-control" th:field="*{logoUrl}"
+                                placeholder="https://example.com/logo.png">
+                        </div>
+                    </div>
+
+                    <!-- Details -->
+                    <h5 class="mb-3 text-primary">Admission & Placements</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Admission Process</label>
+                        <textarea class="form-control" th:field="*{admissionProcess}" rows="4"
+                            placeholder="Describe the admission process..."></textarea>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Placements Description</label>
+                            <textarea class="form-control" th:field="*{placementsDescription}" rows="4"
+                                placeholder="Placement statistics..."></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Top Recruiters</label>
+                            <textarea class="form-control" th:field="*{topRecruiters}" rows="4"
+                                placeholder="Google, Microsoft, etc..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- School Stats (Hidden by default, shown via JS) -->
+                    <div id="school-stats-section" style="display: none;">
+                        <h5 class="mb-3 text-primary">School Details</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Board / Syllabus</label>
+                                <select class="form-select" th:field="*{board}">
+                                    <option value="">Select Board</option>
+                                    <option value="CBSE">CBSE</option>
+                                    <option value="ICSE">ICSE</option>
+                                    <option value="State Board">State Board</option>
+                                    <option value="IB">IB</option>
+                                    <option value="IGCSE">IGCSE</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 text-primary">Board Exam & Topper Stats</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Recent Toppers</label>
+                                <textarea class="form-control" th:field="*{recentToppers}" rows="4"
+                                    placeholder="Name - 99.5% (Class 12)..."></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Top Rankers</label>
+                                <textarea class="form-control" th:field="*{topRankers}" rows="4"
+                                    placeholder="AIR 1 - JEE Advanced..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placement Stats -->
+                    <!-- Placement Stats (Shown by default, hidden for schools) -->
+                    <div id="placement-stats-section">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Highest Package (LPA)</label>
+                                <input type="number" step="0.01" class="form-control" th:field="*{highestPackage}"
+                                    placeholder="e.g. 12.5">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Average Package (LPA)</label>
+                                <input type="number" step="0.01" class="form-control" th:field="*{averagePackage}"
+                                    placeholder="e.g. 6.5">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Placement Rate (%)</label>
+                                <input type="number" step="0.01" class="form-control" th:field="*{placementRate}"
+                                    placeholder="e.g. 90">
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 text-primary">General Info</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Description (About the Institution)</label>
+                        <textarea class="form-control" th:field="*{description}" rows="6"></textarea>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Accreditation</label>
+                            <input type="text" class="form-control" th:field="*{accreditation}"
+                                placeholder="e.g. NAAC A++">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Approved By</label>
+                            <input type="text" class="form-control" th:field="*{approvedBy}"
+                                placeholder="e.g. UGC, AICTE">
+                        </div>
+                    </div>
+
+                    <!-- Courses & Fees -->
+                    <h5 class="mb-3 text-primary d-flex justify-content-between align-items-center">
+                        Courses &amp; Fees
+                        <a href="/institution/courses/new" class="btn btn-sm btn-success">+ Add New Course</a>
+                    </h5>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Course Name</th>
+                                    <th>Total Fees (₹)</th>
+                                    <th>Duration</th>
+                                    <th>Eligibility</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="course, stat : *{courses}">
+                                    <input type="hidden" th:field="*{courses[__${stat.index}__].id}" />
+                                    <td>
+                                        <input type="text" class="form-control"
+                                            th:field="*{courses[__${stat.index}__].name}" />
+                                    </td>
+                                    <td>
+                                        <input type="number" step="0.01" class="form-control"
+                                            th:field="*{courses[__${stat.index}__].fees}" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control"
+                                            th:field="*{courses[__${stat.index}__].duration}" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control"
+                                            th:field="*{courses[__${stat.index}__].eligibility}" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div th:if="${#lists.isEmpty(institution.courses)}" class="alert alert-warning">
+                            No courses available to edit. Please add courses first.
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/institution/dashboard" class="btn btn-light">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const typesCheckboxes = document.querySelectorAll('input[name="types"]');
+            const placementSection = document.getElementById('placement-stats-section');
+            const schoolStatsSection = document.getElementById('school-stats-section');
+
+            function updateVisibility() {
+                let isSchool = false;
+                let isCollege = false;
+
+                typesCheckboxes.forEach(cb => {
+                    if (cb.checked) {
+                        const val = cb.value;
+                        if (val.includes('SCHOOL') || val.includes('12')) {
+                            isSchool = true;
+                        } else {
+                            // Assume other types are college-like (University, Institute etc)
+                            isCollege = true;
+                        }
+                    }
+                });
+
+                // Logic: 
+                // If verified as School AND NOT College -> Hide Placements, Show School Stats
+                // If College (even if mixed) -> Show Placements (and maybe School Stats too if mixed?)
+                // User requirement: "if i select the type school... no need of asking highest packages"
+                // Strict interpretation: If ANY school type is selected, and NO college type is selected?
+                // Or if ONLY school types are selected.
+
+                if (isSchool && !isCollege) {
+                    placementSection.style.display = 'none';
+                    schoolStatsSection.style.display = 'block';
+                } else {
+                    // Default to showing placements (College or Mixed or None)
+                    placementSection.style.display = 'block';
+                    schoolStatsSection.style.display = 'none';
+
+                    // Optional: If mixed, we might want to show BOTH?
+                    // But for now sticking to user request "no need of asking highest packages"
+                    // implies replacement.
+                }
+            }
+
+            typesCheckboxes.forEach(cb => {
+                cb.addEventListener('change', updateVisibility);
+            });
+
+            // Initial run
+            updateVisibility();
+        });
+    </script>
+</body>
+
+</html>

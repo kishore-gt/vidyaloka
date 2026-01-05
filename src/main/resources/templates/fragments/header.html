@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+</head>
+
+<body>
+    <header th:fragment="header" class="shiksha-header">
+        <div class="header-top-section">
+            <div class="container">
+                <div class="top-bar d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center flex-grow-1">
+                        <a href="/" class="logo text-decoration-none me-4">
+                            <h2 class="m-0 d-flex align-items-center">
+                                <i class="bi bi-mortarboard-fill me-2" style="color: white; font-size: 24px;"></i>
+                                <span style="color: white;">Vidyaloka</span>
+                            </h2>
+                        </a>
+                        <div class="main-search-bar d-none d-md-flex flex-grow-1">
+                            <input type="text" id="mainSearch"
+                                placeholder="Search Colleges, Courses, Exams, QnA, &amp; Articles">
+                            <button onclick="handleMainSearch()">Search</button>
+                        </div>
+                    </div>
+                    <div class="auth-links">
+                        <span sec:authorize="!isAuthenticated()">
+                            <a href="/login" class="btn-login">Login</a>
+                            <a href="/register" class="btn-signup">Sign Up</a>
+                        </span>
+                        <span sec:authorize="isAuthenticated()">
+                            <a href="/dashboard" class="btn btn-sm me-2"
+                                style="background-color: white !important; color: #007075 !important; border: none; font-weight: 700;">Dashboard</a>
+                            <span class="text-white me-2">Welcome, <span sec:authentication="name"
+                                    class="fw-bold">User</span></span>
+                            <form th:action="@{/logout}" method="post" style="display: inline;">
+                                <button type="submit"
+                                    class="btn btn-link text-decoration-none p-0 text-white fw-bold">Logout</button>
+                            </form>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-links d-none d-md-block">
+            <div class="container">
+                <a href="/institutions?type=NURSERY_SCHOOL" class="nav-item">Nursery</a>
+                <a href="/institutions?schoolLevel=true" class="nav-item">1st - 12th Class</a>
+                <a href="/institutions?category=MBA" class="nav-item">MBA</a>
+                <a href="/institutions?category=Engineering" class="nav-item">Engineering</a>
+                <a href="/institutions?category=Medical" class="nav-item">Medical</a>
+                <a href="/institutions?category=Design" class="nav-item">Design</a>
+                <a href="/articles" class="nav-item">News</a>
+                <a href="/rankings" class="nav-item">Rankings</a>
+                <a href="/scholarships" class="nav-item">Scholarships</a>
+                <a href="/recommendations" class="nav-item">AI Recommendations <span
+                        class="badge bg-warning text-dark ms-1">New</span></a>
+
+            </div>
+    </header>
+</body>
+
+</html>

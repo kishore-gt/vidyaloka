@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title th:text="${exam.name} + ' - Exam Details - Vidyaloka'">Exam Details - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        .exam-header {
+            background-color: var(--shiksha-blue, #004d40);
+            /* Fallback color */
+            color: white;
+            padding: 60px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="shiksha-header">
+        <div class="container py-3">
+            <a href="/" class="text-white text-decoration-none h4 fw-bold">Vidyaloka</a>
+        </div>
+    </header>
+
+    <div class="exam-header text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold" th:text="${exam.name} + ' Exam'">Exam Name</h1>
+            <p class="lead" th:text="${exam.fullName}">Full Exam Name</p>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h3 class="card-title fw-bold mb-3">Comprehensive Guide</h3>
+                        <p class="card-text text-muted" th:text="${exam.guide}">Guide content...</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h3 class="card-title fw-bold mb-3"><i class="bi bi-book me-2"></i>Syllabus</h3>
+                        <p class="card-text" th:text="${exam.syllabus}">Syllabus content...</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h3 class="card-title fw-bold mb-3"><i class="bi bi-calendar-event me-2"></i>Exam Dates</h3>
+                        <p class="card-text" th:text="${exam.dates}">Date info...</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a th:href="${exam.officialUrl}" target="_blank" class="btn btn-primary btn-lg px-5 rounded-pill">
+                        Visit Official Website <i class="bi bi-box-arrow-up-right ms-2"></i>
+                    </a>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="/study-abroad/exams" class="text-decoration-none text-muted">Back to All Exams</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

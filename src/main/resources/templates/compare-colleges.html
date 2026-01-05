@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Colleges - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <!-- Header (Matching Shiksha.com) -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <!-- Header -->
+    <div class="bg-light py-5 mb-5 border-bottom">
+        <div class="container">
+            <h1 class="fw-bold text-dark">Compare Colleges</h1>
+            <p class="lead text-muted">Detailed side-by-side comparison of top institutions to help you make the right
+                choice.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+
+        <!-- Selection Form -->
+        <div class="card shadow-sm border-0 mb-5 p-2">
+            <div class="card-body">
+                <h5 class="fw-bold mb-4">Select Institutions to Compare</h5>
+                <form action="/compare-colleges" method="get" class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold text-muted">Institution 1</label>
+                        <select name="ids" class="form-select border-2">
+                            <option value="">Choose...</option>
+                            <option th:each="inst : ${allInstitutions}" th:value="${inst.id}" th:text="${inst.name}"
+                                th:selected="${institutions != null and institutions.size() > 0 and institutions[0].id == inst.id}">
+                                College</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold text-muted">Institution 2</label>
+                        <select name="ids" class="form-select border-2">
+                            <option value="">Choose...</option>
+                            <option th:each="inst : ${allInstitutions}" th:value="${inst.id}" th:text="${inst.name}"
+                                th:selected="${institutions != null and institutions.size() > 1 and institutions[1].id == inst.id}">
+                                College</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold text-muted">Institution 3</label>
+                        <select name="ids" class="form-select border-2">
+                            <option value="">Choose...</option>
+                            <option th:each="inst : ${allInstitutions}" th:value="${inst.id}" th:text="${inst.name}"
+                                th:selected="${institutions != null and institutions.size() > 2 and institutions[2].id == inst.id}">
+                                College</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-search-action w-100 py-2 fw-bold">Compare Now</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div th:if="${institutions != null and !institutions.empty}" class="comparison-container">
+            <div class="table-responsive">
+                <table class="table compare-table text-center align-middle">
+                    <thead>
+                        <tr>
+                            <th class="compare-feature-name">Parameters</th>
+                            <th th:each="inst : ${institutions}">
+                                <div class="compare-inst-card">
+                                    <img th:src="${inst.logoUrl != null ? inst.logoUrl : '/images/default-college.png'}"
+                                        class="img-fluid" alt="logo">
+                                    <a th:href="@{/institutions/{id}(id=${inst.id})}" class="compare-inst-name"
+                                        th:text="${inst.name}">College Name</a>
+                                    <div class="small text-muted mb-2"><i class="bi bi-geo-alt"></i> <span
+                                            th:text="${inst.location}">Location</span></div>
+                                    <a th:href="@{/institutions/{id}(id=${inst.id})}"
+                                        class="btn btn-outline-secondary btn-sm px-3 rounded-pill">View Details</a>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="compare-feature-name">Established</td>
+                            <td th:each="inst : ${institutions}" th:text="${inst.establishedYear}">2000</td>
+                        </tr>
+                        <tr>
+                            <td class="compare-feature-name">Ownership</td>
+                            <td th:each="inst : ${institutions}" th:text="${inst.type}">Private</td>
+                        </tr>
+                        <tr>
+                            <td class="compare-feature-name">Accreditation / Approval</td>
+                            <td th:each="inst : ${institutions}"
+                                th:text="${inst.approvedBy != null ? inst.approvedBy : 'UGC Approved'}">AICTE</td>
+                        </tr>
+                        <tr>
+                            <td class="compare-feature-name">Student Rating</td>
+                            <td th:each="inst : ${institutions}">
+                                <div class="d-flex flex-column align-items-center">
+                                    <div class="fw-bold text-success fs-5"><span
+                                            th:text="${#numbers.formatDecimal(inst.rating, 1, 1)}">4.5</span>/5
+                                    </div>
+                                    <div class="text-warning">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="compare-feature-name">Placement Percentage</td>
+                            <td th:each="inst : ${institutions}"
+                                th:text="${inst.placementRate != null ? inst.placementRate + '%' : 'N/A'}">90%</td>
+                        </tr>
+                        <tr>
+                            <td class="compare-feature-name">Highest CTC</td>
+                            <td th:each="inst : ${institutions}"
+                                th:text="${inst.highestPackage != null ? inst.highestPackage + ' LPA' : 'N/A'}">20 LPA
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="compare-feature-name">Average CTC</td>
+                            <td th:each="inst : ${institutions}"
+                                th:text="${inst.averagePackage != null ? inst.averagePackage + ' LPA' : 'N/A'}">8 LPA
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="compare-feature-name">Key Facilities</td>
+                            <td th:each="inst : ${institutions}">
+                                <div class="d-flex flex-wrap justify-content-center gap-1">
+                                    <span class="badge bg-light text-dark border fw-normal"
+                                        th:each="fac : ${#strings.arraySplit(inst.facilities, ',')}"
+                                        th:text="${fac}">Wifi</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5 class="fw-bold">Vidyaloka</h5>
+                    <p class="small">Your trusted partner in education discovery. Find the best colleges, courses, and
+                        exams.</p>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-3 border-top border-secondary">
+                <p class="small mb-0">&copy; 2025 Vidyaloka. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

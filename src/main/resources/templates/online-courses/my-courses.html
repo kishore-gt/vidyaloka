@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>My Courses - Vidyaloka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header (Matching Shiksha.com) -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="container my-5">
+        <h2 class="mb-4">My Learning</h2>
+
+        <div th:if="${enrollments.empty}" class="alert alert-info">
+            You haven't enrolled in any courses yet. <a href="/online-courses/all" class="alert-link">Browse courses</a>
+            to get started!
+        </div>
+
+        <div class="row g-4" th:if="${!enrollments.empty}">
+            <div class="col-md-4" th:each="enrollment : ${enrollments}">
+                <div class="card h-100 shadow-sm border-0">
+                    <div style="height: 160px; background-size: cover; background-position: center;"
+                        th:style="'height: 160px; background-image: url(' + (${enrollment.course.institution.logoUrl != null ? enrollment.course.institution.logoUrl : 'https://picsum.photos/seed/course/300/200'}) + ');'">
+                    </div>
+                    <div class="card-body">
+                        <div class="badge bg-success mb-2">Active</div>
+                        <h5 class="card-title text-truncate" th:text="${enrollment.course.name}">Course Name</h5>
+                        <p class="card-text small text-muted" th:text="${enrollment.course.institution.name}">Institute
+                        </p>
+
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 0%" aria-valuenow="0"
+                                aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p class="small text-muted mb-3">0% Completed</p>
+
+                        <a th:href="@{/online-courses/{id}(id=${enrollment.course.id})}"
+                            class="btn btn-outline-primary w-100">Continue Learning</a>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 text-muted small">
+                        Enrolled on <span
+                            th:text="${#temporals.format(enrollment.enrollmentDate, 'dd MMM yyyy')}">Date</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
